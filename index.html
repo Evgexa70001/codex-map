@@ -163,6 +163,100 @@
       .branches, .nodes { grid-template-columns: minmax(0, 1fr); }
       .catalog-header { margin-top: 2.25rem; }
     }
+
+    .masthead-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    .map { margin-bottom: 2.75rem; scroll-margin-top: 1.25rem; }
+    .map-help { margin: .5rem 0 1rem; color: var(--muted); }
+    .map-canvas {
+      --connection: #627b73;
+      --stem: 1.25rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      background: radial-gradient(circle, #34404a 1px, transparent 1px) 0 0 / 18px 18px, #141a20;
+    }
+    .map-root {
+      width: max-content;
+      margin-inline: auto;
+      padding: .5rem 1.25rem;
+      border-radius: .55rem;
+      background: var(--mint);
+      color: var(--base);
+      font: 800 1rem/1.5 ui-monospace, monospace;
+    }
+    .map-branches, .map-tools { margin: 0; padding: 0; list-style: none; }
+    .map-branches {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      padding-top: var(--stem);
+    }
+    .map-branches::before {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 1px;
+      height: var(--stem);
+      margin-inline: auto;
+      background: var(--connection);
+      content: "";
+    }
+    .map-branches > li {
+      position: relative;
+      min-width: 0;
+      padding: var(--stem) .25rem 0;
+    }
+    .map-branches > li::before, .map-branches > li::after {
+      position: absolute;
+      background: var(--connection);
+      content: "";
+    }
+    .map-branches > li::before { inset: 0 0 auto; height: 1px; }
+    .map-branches > li:first-child::before { left: 50%; }
+    .map-branches > li:last-child::before { right: 50%; }
+    .map-branches > li::after { top: 0; left: 50%; width: 1px; height: var(--stem); }
+    .map-branch { border: 1px solid #536963; }
+    .map-branch[open] { border-color: var(--mint); }
+    .map-branch summary { padding: .7rem .65rem; font-size: .875rem; gap: .15rem .35rem; }
+    .map-branch summary::after { width: .45rem; height: .45rem; margin: 0; border-color: var(--mint); }
+    .map-branch summary small { font-size: .75rem; }
+    .map-tools { margin: 0 .45rem .45rem .75rem; border-inline-start: 1px solid var(--connection); }
+    .map-tools li { position: relative; padding-inline-start: .55rem; }
+    .map-tools li::before {
+      position: absolute;
+      top: 1.2rem;
+      left: 0;
+      width: .55rem;
+      height: 1px;
+      background: var(--connection);
+      content: "";
+    }
+    .map-tools a {
+      display: block;
+      padding: .53rem .35rem;
+      color: var(--category);
+      font-size: .875rem;
+    }
+    .map-tools a:hover { background: var(--base); border-radius: .35rem; }
+    .nodes details[id] { scroll-margin-top: 1.25rem; }
+    .nodes details:target { outline: 2px solid var(--category); outline-offset: 3px; }
+
+    @media (max-width: 63rem) {
+      .map-root { margin-inline: 0; }
+      .map-branches {
+        display: block;
+        margin-left: .95rem;
+        border-left: 1px solid var(--connection);
+        padding: .55rem 0 0;
+      }
+      .map-branches::before, .map-branches > li::after { content: none; }
+      .map-branches > li { padding: 0 0 .55rem 1.25rem; }
+      .map-branches > li:last-child { padding-bottom: 0; }
+      .map-branches > li::before, .map-branches > li:first-child::before, .map-branches > li:last-child::before {
+        inset: 1.3rem auto auto 0;
+        width: 1.25rem;
+      }
+      .map-branch summary, .map-tools a { font-size: 1rem; }
+    }
   </style>
 </head>
 <body id="top">
@@ -170,7 +264,10 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&gt;_</span> Codex</a>
-      <a href="#catalog">Каталог</a>
+      <nav class="masthead-nav" aria-label="Навигация">
+        <a href="#map">Карта</a>
+        <a href="#catalog">Каталог</a>
+      </nav>
     </div>
   </header>
   <main class="wrap">
@@ -183,6 +280,114 @@
         <a href="#s1">План и контекст</a>
         <a href="#s6">Тестирование и релиз</a>
       </nav>
+    </section>
+    <section class="map" id="map" aria-labelledby="map-title">
+      <h2 id="map-title">Интерактивная карта</h2>
+      <p class="map-help">Раскрой ветку и выбери инструмент, чтобы открыть его карточку.</p>
+      <div class="map-canvas">
+        <div class="map-root">Codex</div>
+        <ul class="map-branches">
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Базовые навыки<small>8 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="G" href="#tool-0-1">Superpowers</a></li>
+                  <li><a class="P" href="#tool-0-2">Everything Claude Code</a></li>
+                  <li><a class="P" href="#tool-0-3">Antigravity Awesome Skills</a></li>
+                  <li><a class="G" href="#tool-0-4">Agent Skills</a></li>
+                  <li><a class="G" href="#tool-0-5">Matt Pocock Skills</a></li>
+                  <li><a class="G" href="#tool-0-6">OpenAI Skills</a></li>
+                  <li><a class="P" href="#tool-0-7">Anthropic Skills</a></li>
+                  <li><a class="P" href="#tool-0-8">Ponytail</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>План и контекст<small>7 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="P" href="#tool-1-1">Serena</a></li>
+                  <li><a class="P" href="#tool-1-2">Graphify</a></li>
+                  <li><a class="P" href="#tool-1-3">Beads</a></li>
+                  <li><a class="P" href="#tool-1-4">Claude Context</a></li>
+                  <li><a class="G" href="#tool-1-5">Context7</a></li>
+                  <li><a class="P" href="#tool-1-6">Spec Kit</a></li>
+                  <li><a class="P" href="#tool-1-7">OpenSpec</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Несколько агентов<small>8 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="G" href="#tool-2-1">Oh My Codex</a></li>
+                  <li><a class="P" href="#tool-2-2">BMAD Method</a></li>
+                  <li><a class="P" href="#tool-2-3">Codex Subagents</a></li>
+                  <li><a class="P" href="#tool-2-4">Simota Agent Skills</a></li>
+                  <li><a class="P" href="#tool-2-5">Compound Engineering</a></li>
+                  <li><a class="E" href="#tool-2-6">Vibe Kanban</a></li>
+                  <li><a class="E" href="#tool-2-7">Agent Orchestrator</a></li>
+                  <li><a class="E" href="#tool-2-8">Gastown</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Сайты и UI<small>8 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="P" href="#tool-3-1">UI UX Pro Max</a></li>
+                  <li><a class="P" href="#tool-3-2">Taste Skill</a></li>
+                  <li><a class="P" href="#tool-3-3">Hallmark</a></li>
+                  <li><a class="P" href="#tool-3-4">Vercel Agent Skills</a></li>
+                  <li><a class="P" href="#tool-3-5">Magic MCP</a></li>
+                  <li><a class="P" href="#tool-3-6">Figma Context MCP</a></li>
+                  <li><a class="P" href="#tool-3-7">Leorick Codex Skills</a></li>
+                  <li><a class="P" href="#tool-3-8">Remotion Skills</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Игры и графика<small>6 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="P" href="#tool-4-1">Unity MCP</a></li>
+                  <li><a class="P" href="#tool-4-2">Godot MCP</a></li>
+                  <li><a class="P" href="#tool-4-3">Unreal MCP</a></li>
+                  <li><a class="P" href="#tool-4-4">Blender MCP</a></li>
+                  <li><a class="P" href="#tool-4-5">OpenGame</a></li>
+                  <li><a class="P" href="#tool-4-6">Aseprite MCP</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Приложения и боты<small>7 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="P" href="#tool-5-1">n8n Skills</a></li>
+                  <li><a class="P" href="#tool-5-2">n8n MCP</a></li>
+                  <li><a class="P" href="#tool-5-3">Expo Skills</a></li>
+                  <li><a class="P" href="#tool-5-4">XcodeBuildMCP</a></li>
+                  <li><a class="P" href="#tool-5-5">Microsoft Skills</a></li>
+                  <li><a class="P" href="#tool-5-6">Supabase MCP</a></li>
+                  <li><a class="P" href="#tool-5-7">Composio Codex Skills</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="map-branch" name="map-branch">
+              <summary>Тесты и выпуск<small>6 из 50</small></summary>
+              <ul class="map-tools">
+                  <li><a class="G" href="#tool-6-1">Playwright MCP</a></li>
+                  <li><a class="G" href="#tool-6-2">Chrome DevTools MCP</a></li>
+                  <li><a class="E" href="#tool-6-3">Agent Browser</a></li>
+                  <li><a class="P" href="#tool-6-4">Semgrep</a></li>
+                  <li><a class="P" href="#tool-6-5">Reviewdog</a></li>
+                  <li><a class="P" href="#tool-6-6">Promptfoo</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
     </section>
     <section class="route-section" aria-labelledby="routes-title">
       <h2 id="routes-title">Что ты создаёшь?</h2>
@@ -206,49 +411,49 @@
     <section class="stage" id="s0">
       <h2>1. Базовые навыки — выбери одну методологию</h2>
       <div class="nodes">
-        <details class="G">
+        <details class="G" id="tool-0-1">
           <summary title="Основная методология; не смешивать автоматически с BMAD и ECC">Superpowers<small>Skill · Глобально<br>Планирование, TDD и отладка</small></summary>
           <p><b>Когда:</b> Все. Основная методология; не смешивать автоматически с BMAD и ECC</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/obra/superpowers">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-0-2">
           <summary title="Альтернатива основному набору; брать только совместимые с Codex части">Everything Claude Code<small>Пакет · В проекте<br>Правила, память, роли</small></summary>
           <p><b>Когда:</b> Все. Альтернатива основному набору; брать только совместимые с Codex части</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/affaan-m/everything-claude-code">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-0-3">
           <summary title="Выбирать отдельные SKILL.md, не весь каталог">Antigravity Awesome Skills<small>Каталог Skills · В проекте<br>Поиск узких навыков</small></summary>
           <p><b>Когда:</b> Все. Выбирать отдельные SKILL.md, не весь каталог</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/sickn33/antigravity-awesome-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="G">
+        <details class="G" id="tool-0-4">
           <summary title="Дополнять Superpowers только непересекающимися навыками">Agent Skills<small>Skill · Глобально<br>Инженерные практики</small></summary>
           <p><b>Когда:</b> Все. Дополнять Superpowers только непересекающимися навыками</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/addyosmani/agent-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="G">
+        <details class="G" id="tool-0-5">
           <summary title="Вызывать при сложных изменениях">Matt Pocock Skills<small>Skill · Глобально<br>Рефакторинг и инженерные решения</small></summary>
           <p><b>Когда:</b> Все. Вызывать при сложных изменениях</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/mattpocock/skills">GitHub — инструкция автора</a>
         </details>
-        <details class="G">
+        <details class="G" id="tool-0-6">
           <summary title="Установить только нужные навыки через установщик">OpenAI Skills<small>Skill · Глобально<br>Официальный каталог навыков</small></summary>
           <p><b>Когда:</b> Все. Установить только нужные навыки через установщик</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/openai/skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-0-7">
           <summary title="Проверить зависимости и переносимость">Anthropic Skills<small>Skill · В проекте<br>Работа с артефактами и специализированные задачи</small></summary>
           <p><b>Когда:</b> Все. Проверить зависимости и переносимость</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/anthropics/skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-0-8">
           <summary title="Использовать при избыточной архитектуре; проверить формат">Ponytail<small>Skill / правила · В проекте<br>Упрощение кода</small></summary>
           <p><b>Когда:</b> Все. Использовать при избыточной архитектуре; проверить формат</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
@@ -259,43 +464,43 @@
     <section class="stage" id="s1">
       <h2>2. План и понимание кода</h2>
       <div class="nodes">
-        <details class="P">
+        <details class="P" id="tool-1-1">
           <summary title="При росте кодовой базы; активировать правильный проект">Serena<small>MCP · В проекте<br>Навигация по символам кода</small></summary>
           <p><b>Когда:</b> Все. При росте кодовой базы; активировать правильный проект</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/oraios/serena">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-1-2">
           <summary title="При сложной архитектуре; проверить URL и формат интеграции">Graphify<small>CLI / контекст · В проекте<br>Граф связей проекта</small></summary>
           <p><b>Когда:</b> Все. При сложной архитектуре; проверить URL и формат интеграции</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/Graphify-Labs/graphify">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-1-3">
           <summary title="Инициализация на проект; не дублировать трекер без нужды">Beads<small>CLI · В проекте<br>Долговременное хранение задач</small></summary>
           <p><b>Когда:</b> Все. Инициализация на проект; не дублировать трекер без нужды</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/steveyegge/beads">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-1-4">
           <summary title="Альтернатива или дополнение Serena; оценить передачу кода и стоимость индексации">Claude Context<small>MCP · В проекте<br>Семантический поиск кода</small></summary>
           <p><b>Когда:</b> Все. Альтернатива или дополнение Serena; оценить передачу кода и стоимость индексации</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/zilliztech/claude-context">GitHub — инструкция автора</a>
         </details>
-        <details class="G">
+        <details class="G" id="tool-1-5">
           <summary title="Использовать перед незнакомым API; не отправлять секреты">Context7<small>MCP · Глобально<br>Документация библиотек</small></summary>
           <p><b>Когда:</b> Все. Использовать перед незнакомым API; не отправлять секреты</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/upstash/context7">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-1-6">
           <summary title="Выбрать вместо OpenSpec для одного процесса требований">Spec Kit<small>CLI / шаблоны · В проекте<br>Спецификация нового проекта</small></summary>
           <p><b>Когда:</b> Все. Выбрать вместо OpenSpec для одного процесса требований</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/github/spec-kit">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-1-7">
           <summary title="Особенно для существующего продукта; не дублировать Spec Kit">OpenSpec<small>CLI / шаблоны · В проекте<br>Спецификация изменений</small></summary>
           <p><b>Когда:</b> Все. Особенно для существующего продукта; не дублировать Spec Kit</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
@@ -306,49 +511,49 @@
     <section class="stage" id="s2">
       <h2>3. Несколько агентов — только для больших задач</h2>
       <div class="nodes">
-        <details class="G">
+        <details class="G" id="tool-2-1">
           <summary title="Один главный оркестратор; сначала тест в песочнице">Oh My Codex<small>Оркестратор · Глобально<br>Координация задач Codex</small></summary>
           <p><b>Когда:</b> Все. Один главный оркестратор; сначала тест в песочнице</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/Yeachan-Heo/oh-my-codex">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-2-2">
           <summary title="Для большого проекта вместо Superpowers как главной методологии">BMAD Method<small>Методология · В проекте<br>Роли аналитика и архитектора</small></summary>
           <p><b>Когда:</b> Все. Для большого проекта вместо Superpowers как главной методологии</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/bmad-code-org/BMAD-METHOD">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-2-3">
           <summary title="Выбирать 2–3 роли под задачу; проверить конфигурацию Codex">Codex Subagents<small>Агенты · В проекте<br>Специализированные исполнители</small></summary>
           <p><b>Когда:</b> Все. Выбирать 2–3 роли под задачу; проверить конфигурацию Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/VoltAgent/awesome-codex-subagents">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-2-4">
           <summary title="Проверить совместимость Nexus; не совмещать оркестраторы">Simota Agent Skills<small>Skills / агенты · В проекте<br>Ролевые рабочие процессы</small></summary>
           <p><b>Когда:</b> Все. Проверить совместимость Nexus; не совмещать оркестраторы</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/simota/agent-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-2-5">
           <summary title="Переносить только совместимые workflows">Compound Engineering<small>Пакет · В проекте<br>Накопление опыта и ревью</small></summary>
           <p><b>Когда:</b> Все. Переносить только совместимые workflows</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/EveryInc/compound-engineering-plugin">GitHub — инструкция автора</a>
         </details>
-        <details class="E">
+        <details class="E" id="tool-2-6">
           <summary title="Выбрать вместо другого диспетчера; проверить поддержку Codex">Vibe Kanban<small>Внешнее приложение · Внешний инструмент<br>Параллельные задачи через worktree</small></summary>
           <p><b>Когда:</b> Все. Выбрать вместо другого диспетчера; проверить поддержку Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/BloopAI/vibe-kanban">GitHub — инструкция автора</a>
         </details>
-        <details class="E">
+        <details class="E" id="tool-2-7">
           <summary title="Для независимых задач; проверить адаптер Codex">Agent Orchestrator<small>Внешний CLI · Внешний инструмент<br>Координация параллельных агентов</small></summary>
           <p><b>Когда:</b> Все. Для независимых задач; проверить адаптер Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/ComposioHQ/agent-orchestrator">GitHub — инструкция автора</a>
         </details>
-        <details class="E">
+        <details class="E" id="tool-2-8">
           <summary title="Для крупных проектов, не для первого MVP">Gastown<small>Внешний CLI · Внешний инструмент<br>Многоагентная разработка</small></summary>
           <p><b>Когда:</b> Все. Для крупных проектов, не для первого MVP</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
@@ -359,49 +564,49 @@
     <section class="stage" id="s3">
       <h2>4А. Сайты и интерфейсы</h2>
       <div class="nodes">
-        <details class="P">
+        <details class="P" id="tool-3-1">
           <summary title="Первый выбор для дизайна интерфейса">UI UX Pro Max<small>Skill · В проекте<br>Палитра, типографика, UX</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Первый выбор для дизайна интерфейса</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-2">
           <summary title="Альтернатива или точечное дополнение UI UX Pro Max">Taste Skill<small>Skill · В проекте<br>Улучшение визуального стиля</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Альтернатива или точечное дополнение UI UX Pro Max</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/Leonxlnx/taste-skill">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-3">
           <summary title="Применять на этапе визуального ревью; проверить формат">Hallmark<small>Skill · В проекте<br>Избегать шаблонного дизайна</small></summary>
           <p><b>Когда:</b> Сайт. Применять на этапе визуального ревью; проверить формат</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/Nutlope/hallmark">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-4">
           <summary title="Только если выбран соответствующий стек">Vercel Agent Skills<small>Skill · В проекте<br>React и Next.js</small></summary>
           <p><b>Когда:</b> Сайт. Только если выбран соответствующий стек</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/vercel-labs/agent-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-5">
           <summary title="При необходимости компонентов; проверить ключ и тариф">Magic MCP<small>MCP · В проекте<br>Генерация UI-компонентов</small></summary>
           <p><b>Когда:</b> Сайт. При необходимости компонентов; проверить ключ и тариф</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/21st-dev/magic-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-6">
           <summary title="Только при наличии макета и доступа Figma">Figma Context MCP<small>MCP · В проекте<br>Перенос макета в код</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Только при наличии макета и доступа Figma</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/GLips/Figma-Context-MCP">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-7">
           <summary title="Проверить наличие нужного навыка и лицензию">Leorick Codex Skills<small>Каталог Skills · В проекте<br>Поиск навыков интерфейса</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Проверить наличие нужного навыка и лицензию</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/LeorickCoder/awesome-codex-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-3-8">
           <summary title="Если проект содержит видео на Remotion">Remotion Skills<small>Skill · В проекте<br>Видео и анимация</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Если проект содержит видео на Remotion</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
@@ -412,37 +617,37 @@
     <section class="stage" id="s4">
       <h2>4Б. Игры и графика</h2>
       <div class="nodes">
-        <details class="P">
+        <details class="P" id="tool-4-1">
           <summary title="Установить интеграцию в Unity и MCP; не нужен Godot MCP">Unity MCP<small>MCP · В проекте<br>Управление Unity</small></summary>
           <p><b>Когда:</b> Игра. Установить интеграцию в Unity и MCP; не нужен Godot MCP</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/CoplayDev/unity-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-4-2">
           <summary title="Нужен установленный Godot; выбрать один движок">Godot MCP<small>MCP · В проекте<br>Работа с Godot</small></summary>
           <p><b>Когда:</b> Игра. Нужен установленный Godot; выбрать один движок</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/Coding-Solo/godot-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-4-3">
           <summary title="Плагин движка и сервер; проверить версию UE">Unreal MCP<small>MCP · В проекте<br>Работа с Unreal Engine</small></summary>
           <p><b>Когда:</b> Игра. Плагин движка и сервер; проверить версию UE</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/chongdashu/unreal-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-4-4">
           <summary title="Blender и дополнение; совместим с выбранным движком">Blender MCP<small>MCP · В проекте<br>3D-модели и сцены</small></summary>
           <p><b>Когда:</b> Игра. Blender и дополнение; совместим с выбранным движком</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/ahujasid/blender-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-4-5">
           <summary title="Экспериментально; проверить доступность и инструкции">OpenGame<small>Инструментарий · В проекте<br>Агентный процесс разработки игр</small></summary>
           <p><b>Когда:</b> Игра. Экспериментально; проверить доступность и инструкции</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/nexu-io/opengame">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-4-6">
           <summary title="Нужен Aseprite; для 2D вместо Blender при отсутствии 3D">Aseprite MCP<small>MCP · В проекте<br>Пиксельная графика</small></summary>
           <p><b>Когда:</b> Игра. Нужен Aseprite; для 2D вместо Blender при отсутствии 3D</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
@@ -453,43 +658,43 @@
     <section class="stage" id="s5">
       <h2>4В. Приложения, боты и автоматизация</h2>
       <div class="nodes">
-        <details class="P">
+        <details class="P" id="tool-5-1">
           <summary title="Использовать вместе с n8n MCP">n8n Skills<small>Skill · В проекте<br>Проектирование workflows</small></summary>
           <p><b>Когда:</b> Бот,Автоматизация. Использовать вместе с n8n MCP</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/czlonkowski/n8n-skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-2">
           <summary title="Для управления нужен экземпляр n8n и разрешённый API">n8n MCP<small>MCP · В проекте<br>Документация узлов и управление workflows</small></summary>
           <p><b>Когда:</b> Бот,Автоматизация. Для управления нужен экземпляр n8n и разрешённый API</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/czlonkowski/n8n-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-3">
           <summary title="Только для мобильного Expo-проекта">Expo Skills<small>Skill · В проекте<br>React Native и Expo</small></summary>
           <p><b>Когда:</b> Приложение. Только для мобильного Expo-проекта</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/expo/skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-4">
           <summary title="Требуется macOS и Xcode; на Windows напрямую не работает">XcodeBuildMCP<small>MCP · В проекте<br>Сборка и тестирование iOS</small></summary>
           <p><b>Когда:</b> Приложение. Требуется macOS и Xcode; на Windows напрямую не работает</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/cameroncooke/XcodeBuildMCP">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-5">
           <summary title="Только при работе с соответствующими технологиями">Microsoft Skills<small>Skill · В проекте<br>SDK Microsoft</small></summary>
           <p><b>Когда:</b> Приложение,Бот,Автоматизация. Только при работе с соответствующими технологиями</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/microsoft/skills">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-6">
           <summary title="Тестовый проект и ограниченные права; не обязателен для SQLite">Supabase MCP<small>MCP · В проекте<br>База, авторизация, backend</small></summary>
           <p><b>Когда:</b> Сайт,Приложение,Бот. Тестовый проект и ограниченные права; не обязателен для SQLite</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/supabase-community/supabase-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-5-7">
           <summary title="Подключать конкретный навык и нужные разрешения">Composio Codex Skills<small>Каталог Skills · В проекте<br>Интеграции внешних сервисов</small></summary>
           <p><b>Когда:</b> Бот,Автоматизация. Подключать конкретный навык и нужные разрешения</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
@@ -500,37 +705,37 @@
     <section class="stage" id="s6">
       <h2>5. Тестирование перед выпуском</h2>
       <div class="nodes">
-        <details class="G">
+        <details class="G" id="tool-6-1">
           <summary title="Для постоянных тестов добавить Playwright Test в проект">Playwright MCP<small>MCP · Глобально<br>Управление браузером и проверка сценариев</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Для постоянных тестов добавить Playwright Test в проект</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/microsoft/playwright-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="G">
+        <details class="G" id="tool-6-2">
           <summary title="Дополняет Playwright при диагностике">Chrome DevTools MCP<small>MCP · Глобально<br>Консоль, сеть, производительность</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Дополняет Playwright при диагностике</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">GitHub — инструкция автора</a>
         </details>
-        <details class="E">
+        <details class="E" id="tool-6-3">
           <summary title="Альтернатива Playwright MCP для интерактивных действий">Agent Browser<small>CLI · Внешний инструмент<br>Браузер через терминал</small></summary>
           <p><b>Когда:</b> Сайт,Приложение. Альтернатива Playwright MCP для интерактивных действий</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/vercel-labs/agent-browser">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-6-4">
           <summary title="Запускать перед релизом; не заменяет тесты">Semgrep<small>CLI / CI · В проекте<br>Статический анализ безопасности</small></summary>
           <p><b>Когда:</b> Все. Запускать перед релизом; не заменяет тесты</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/semgrep/semgrep">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-6-5">
           <summary title="Когда есть GitHub CI и линтеры">Reviewdog<small>CLI / CI · В проекте<br>Комментарии линтеров в PR</small></summary>
           <p><b>Когда:</b> Все. Когда есть GitHub CI и линтеры</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/reviewdog/reviewdog">GitHub — инструкция автора</a>
         </details>
-        <details class="P">
+        <details class="P" id="tool-6-6">
           <summary title="Только если продукт использует LLM; возможны расходы API">Promptfoo<small>CLI / тесты · В проекте<br>Тестирование AI-функций</small></summary>
           <p><b>Когда:</b> Сайт,Приложение,Бот,Автоматизация. Только если продукт использует LLM; возможны расходы API</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
@@ -541,5 +746,24 @@
     <p class="note">Совместимость и ссылки не проверены индивидуально. Не устанавливай все сразу. Выбирай одну методологию и один оркестратор; игровые движки — альтернативы. Точные команды и зависимости смотри в README.</p>
     <footer><a href="#top">Наверх</a></footer>
   </main>
+  <script>
+    function revealTool() {
+      const match = /^#(tool-[0-6]-\d+)$/.exec(window.location.hash);
+      if (!match) return;
+      const card = document.getElementById(match[1]);
+      if (!card) return;
+      card.open = true;
+      card.querySelector("summary").focus({ preventScroll: true });
+      card.scrollIntoView({ block: "nearest" });
+    }
+
+    document.querySelectorAll(".map-tools a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (link.hash === window.location.hash) revealTool();
+      });
+    });
+    window.addEventListener("hashchange", revealTool);
+    revealTool();
+  </script>
 </body>
 </html>

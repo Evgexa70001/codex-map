@@ -167,95 +167,123 @@
     .masthead-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
     .map { margin-bottom: 2.75rem; scroll-margin-top: 1.25rem; }
     .map-help { margin: .5rem 0 1rem; color: var(--muted); }
-    .map-canvas {
-      --connection: #627b73;
-      --stem: 1.25rem;
-      padding: clamp(1rem, 3vw, 1.75rem);
-      border: 1px solid var(--line);
+    .network {
+      overflow: hidden;
+      border: 1px solid #354354;
       border-radius: 1.25rem;
-      background: radial-gradient(circle, #34404a 1px, transparent 1px) 0 0 / 18px 18px, #141a20;
+      background: #10161f;
     }
-    .map-root {
-      width: max-content;
-      margin-inline: auto;
-      padding: .5rem 1.25rem;
-      border-radius: .55rem;
-      background: var(--mint);
-      color: var(--base);
-      font: 800 1rem/1.5 ui-monospace, monospace;
-    }
-    .map-branches, .map-tools { margin: 0; padding: 0; list-style: none; }
-    .map-branches {
+    .network-field {
       position: relative;
+      isolation: isolate;
+      aspect-ratio: 5 / 3;
+      background:
+        radial-gradient(ellipse at 51% 49%, #282640, transparent 53%),
+        radial-gradient(ellipse at 24% 31%, #172c35, transparent 57%),
+        radial-gradient(circle, #344255 1px, transparent 1px) 0 0 / 23px 23px,
+        #0d1119;
+    }
+    .network-field svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .network-field path {
+      fill: none;
+      stroke: var(--ink);
+      opacity: var(--opacity);
+      vector-effect: non-scaling-stroke;
+      transition: opacity .25s ease;
+    }
+    .neuron {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      padding-top: var(--stem);
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity .25s ease;
     }
-    .map-branches::before {
-      position: absolute;
-      inset: 0 0 auto;
-      width: 1px;
-      height: var(--stem);
-      margin-inline: auto;
-      background: var(--connection);
-      content: "";
+    .neuron span {
+      width: .44rem;
+      height: .44rem;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 .6rem currentColor;
     }
-    .map-branches > li {
-      position: relative;
-      min-width: 0;
-      padding: var(--stem) .25rem 0;
+    .leaf { width: 1.5rem; height: 1.5rem; }
+    .hub { width: 2.75rem; height: 2.75rem; z-index: 1; }
+    .hub span {
+      width: .85rem;
+      height: .85rem;
+      outline: 1px solid currentColor;
+      outline-offset: .3rem;
+      box-shadow: 0 0 1.1rem currentColor;
     }
-    .map-branches > li::before, .map-branches > li::after {
-      position: absolute;
-      background: var(--connection);
-      content: "";
+    .neuron:hover, .neuron:focus-visible { z-index: 3; outline: 1px solid currentColor; outline-offset: 0; }
+    .network-root {
+      z-index: 2;
+      width: clamp(3.2rem, 8vw, 5rem);
+      aspect-ratio: 1;
+      border: 1px solid #c9f9e5;
+      background: #183229;
+      color: #dcffeb;
+      box-shadow: 0 0 1.4rem #9afac275, inset 0 0 .55rem #a9efc33d;
+      font: 800 clamp(.7rem, 2vw, 1rem) ui-monospace, monospace;
     }
-    .map-branches > li::before { inset: 0 0 auto; height: 1px; }
-    .map-branches > li:first-child::before { left: 50%; }
-    .map-branches > li:last-child::before { right: 50%; }
-    .map-branches > li::after { top: 0; left: 50%; width: 1px; height: var(--stem); }
-    .map-branch { border: 1px solid #536963; }
-    .map-branch[open] { border-color: var(--mint); }
-    .map-branch summary { padding: .7rem .65rem; font-size: .875rem; gap: .15rem .35rem; }
-    .map-branch summary::after { width: .45rem; height: .45rem; margin: 0; border-color: var(--mint); }
-    .map-branch summary small { font-size: .75rem; }
-    .map-tools { margin: 0 .45rem .45rem .75rem; border-inline-start: 1px solid var(--connection); }
-    .map-tools li { position: relative; padding-inline-start: .55rem; }
-    .map-tools li::before {
-      position: absolute;
-      top: 1.2rem;
-      left: 0;
-      width: .55rem;
-      height: 1px;
-      background: var(--connection);
-      content: "";
+    .network-field .muted { opacity: .14; }
+    .network-field path.muted { opacity: .075; }
+    .network-field path.active { opacity: min(1, calc(var(--opacity) * 1.6)); }
+    .network-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: .8rem 1rem 1rem;
+      border-top: 1px solid var(--line);
     }
-    .map-tools a {
-      display: block;
-      padding: .53rem .35rem;
-      color: var(--category);
+    .network-key button {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 2.75rem;
+      padding: .4rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: var(--layer);
+      color: var(--text);
+      font: inherit;
       font-size: .875rem;
+      cursor: pointer;
     }
-    .map-tools a:hover { background: var(--base); border-radius: .35rem; }
+    .network-key button::before {
+      width: .45rem;
+      height: .45rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--ink);
+      content: "";
+    }
+    .network-key button:hover, .network-key button[aria-pressed="true"] { border-color: var(--ink); }
+    .network-panel { padding: .85rem 1rem 1.15rem; border-top: 1px solid var(--line); }
+    .network-panel h3 { margin: 0 0 .65rem; color: var(--ink); font-size: 1rem; }
+    .network-panel ul { display: flex; flex-wrap: wrap; gap: .3rem .85rem; margin: 0; padding: 0; list-style: none; }
+    .network-panel a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--text); }
+    .network-panel a:hover { color: var(--ink); }
     .nodes details[id] { scroll-margin-top: 1.25rem; }
     .nodes details:target { outline: 2px solid var(--category); outline-offset: 3px; }
 
-    @media (max-width: 63rem) {
-      .map-root { margin-inline: 0; }
-      .map-branches {
-        display: block;
-        margin-left: .95rem;
-        border-left: 1px solid var(--connection);
-        padding: .55rem 0 0;
-      }
-      .map-branches::before, .map-branches > li::after { content: none; }
-      .map-branches > li { padding: 0 0 .55rem 1.25rem; }
-      .map-branches > li:last-child { padding-bottom: 0; }
-      .map-branches > li::before, .map-branches > li:first-child::before, .map-branches > li:last-child::before {
-        inset: 1.3rem auto auto 0;
-        width: 1.25rem;
-      }
-      .map-branch summary, .map-tools a { font-size: 1rem; }
+    @media (max-width: 36rem) {
+      .network-field { aspect-ratio: 1.15; }
+      .hub { width: 2.1rem; height: 2.1rem; }
+      .hub span { width: .65rem; height: .65rem; outline-offset: .2rem; }
+      .leaf { width: 1rem; height: 1rem; }
+      .leaf span { width: .3rem; height: .3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .network-field path, .neuron { transition: none; }
     }
   </style>
 </head>
@@ -282,112 +310,168 @@
       </nav>
     </section>
     <section class="map" id="map" aria-labelledby="map-title">
-      <h2 id="map-title">Интерактивная карта</h2>
-      <p class="map-help">Раскрой ветку и выбери инструмент, чтобы открыть его карточку.</p>
-      <div class="map-canvas">
-        <div class="map-root">Codex</div>
-        <ul class="map-branches">
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Базовые навыки<small>8 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="G" href="#tool-0-1">Superpowers</a></li>
-                  <li><a class="P" href="#tool-0-2">Everything Claude Code</a></li>
-                  <li><a class="P" href="#tool-0-3">Antigravity Awesome Skills</a></li>
-                  <li><a class="G" href="#tool-0-4">Agent Skills</a></li>
-                  <li><a class="G" href="#tool-0-5">Matt Pocock Skills</a></li>
-                  <li><a class="G" href="#tool-0-6">OpenAI Skills</a></li>
-                  <li><a class="P" href="#tool-0-7">Anthropic Skills</a></li>
-                  <li><a class="P" href="#tool-0-8">Ponytail</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>План и контекст<small>7 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="P" href="#tool-1-1">Serena</a></li>
-                  <li><a class="P" href="#tool-1-2">Graphify</a></li>
-                  <li><a class="P" href="#tool-1-3">Beads</a></li>
-                  <li><a class="P" href="#tool-1-4">Claude Context</a></li>
-                  <li><a class="G" href="#tool-1-5">Context7</a></li>
-                  <li><a class="P" href="#tool-1-6">Spec Kit</a></li>
-                  <li><a class="P" href="#tool-1-7">OpenSpec</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Несколько агентов<small>8 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="G" href="#tool-2-1">Oh My Codex</a></li>
-                  <li><a class="P" href="#tool-2-2">BMAD Method</a></li>
-                  <li><a class="P" href="#tool-2-3">Codex Subagents</a></li>
-                  <li><a class="P" href="#tool-2-4">Simota Agent Skills</a></li>
-                  <li><a class="P" href="#tool-2-5">Compound Engineering</a></li>
-                  <li><a class="E" href="#tool-2-6">Vibe Kanban</a></li>
-                  <li><a class="E" href="#tool-2-7">Agent Orchestrator</a></li>
-                  <li><a class="E" href="#tool-2-8">Gastown</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Сайты и UI<small>8 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="P" href="#tool-3-1">UI UX Pro Max</a></li>
-                  <li><a class="P" href="#tool-3-2">Taste Skill</a></li>
-                  <li><a class="P" href="#tool-3-3">Hallmark</a></li>
-                  <li><a class="P" href="#tool-3-4">Vercel Agent Skills</a></li>
-                  <li><a class="P" href="#tool-3-5">Magic MCP</a></li>
-                  <li><a class="P" href="#tool-3-6">Figma Context MCP</a></li>
-                  <li><a class="P" href="#tool-3-7">Leorick Codex Skills</a></li>
-                  <li><a class="P" href="#tool-3-8">Remotion Skills</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Игры и графика<small>6 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="P" href="#tool-4-1">Unity MCP</a></li>
-                  <li><a class="P" href="#tool-4-2">Godot MCP</a></li>
-                  <li><a class="P" href="#tool-4-3">Unreal MCP</a></li>
-                  <li><a class="P" href="#tool-4-4">Blender MCP</a></li>
-                  <li><a class="P" href="#tool-4-5">OpenGame</a></li>
-                  <li><a class="P" href="#tool-4-6">Aseprite MCP</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Приложения и боты<small>7 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="P" href="#tool-5-1">n8n Skills</a></li>
-                  <li><a class="P" href="#tool-5-2">n8n MCP</a></li>
-                  <li><a class="P" href="#tool-5-3">Expo Skills</a></li>
-                  <li><a class="P" href="#tool-5-4">XcodeBuildMCP</a></li>
-                  <li><a class="P" href="#tool-5-5">Microsoft Skills</a></li>
-                  <li><a class="P" href="#tool-5-6">Supabase MCP</a></li>
-                  <li><a class="P" href="#tool-5-7">Composio Codex Skills</a></li>
-              </ul>
-            </details>
-          </li>
-          <li>
-            <details class="map-branch" name="map-branch">
-              <summary>Тесты и выпуск<small>6 из 50</small></summary>
-              <ul class="map-tools">
-                  <li><a class="G" href="#tool-6-1">Playwright MCP</a></li>
-                  <li><a class="G" href="#tool-6-2">Chrome DevTools MCP</a></li>
-                  <li><a class="E" href="#tool-6-3">Agent Browser</a></li>
-                  <li><a class="P" href="#tool-6-4">Semgrep</a></li>
-                  <li><a class="P" href="#tool-6-5">Reviewdog</a></li>
-                  <li><a class="P" href="#tool-6-6">Promptfoo</a></li>
-              </ul>
-            </details>
-          </li>
-        </ul>
+      <h2 id="map-title">Сеть инструментов</h2>
+      <p class="map-help">Выбери цветной узел, чтобы подсветить его связи. Мелкие узлы ведут к карточкам инструментов.</p>
+      <div class="network" hidden>
+        <div class="network-field" role="group" aria-label="Граф инструментов Codex">
+          <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+            <path data-group="0" style="--ink:#98f4b4;--opacity:0.69" stroke-width="2" d="M500 305 C525.74 256.22 526.67 213.74999999999997 503 168"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C473.3 161.70000000000002 455.01000000000005 147.13 444 121"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C497.78 124.44000000000001 479.18 96.23 443 77"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C474.02000000000004 146.04 461.62 120.92999999999999 463 87"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C522.98 122.64 521.12 84.50999999999999 497 45"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C490.21999999999997 128.04000000000002 495.18 96.11 519 65"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C528.1999999999999 144.6 537.5 119.80000000000001 533 88"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C517.22 122.64 542.6400000000001 96.28999999999999 585 83"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.44" stroke-width="1.3" d="M503 168 C542.0600000000001 159.18 565.9300000000001 139.64999999999998 580 105"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.2" stroke-width="0.8" d="M444 121 C455.52 104.89 455.21 91.25 443 77"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.2" stroke-width="0.8" d="M463 87 C486.58 81.06 497.11999999999995 68.03999999999999 497 45"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.2" stroke-width="0.8" d="M519 65 C517.8299999999999 77.06 522.17 84.19 533 88"/><path data-group="0" style="--ink:#98f4b4;--opacity:0.2" stroke-width="0.8" d="M585 83 C577.26 89.57000000000001 575.7099999999999 96.39 580 105"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.69" stroke-width="2" d="M500 305 C583.3399999999999 301.21999999999997 639.4499999999999 269.90999999999997 681 204"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C670.9200000000001 165.84 677.12 136.08 701 108"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C723.3 169.8 740.66 131.67 737 81"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C691.98 159.36 714.9200000000001 132.39 755 117"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C718.62 205.26000000000002 744.97 193.17000000000002 766 165"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C719.7 168.9 758.45 158.05 806 169"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C717.54 228.12 751.02 232.15 789 217"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.44" stroke-width="1.3" d="M681 204 C716.46 203.82 740.9499999999999 215.91 760 243"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.2" stroke-width="0.8" d="M701 108 C721.25 108 732.41 99.63 737 81"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.2" stroke-width="0.8" d="M755 117 C746 137.25 749.41 152.13 766 165"/><path data-group="1" style="--ink:#91c5ff;--opacity:0.2" stroke-width="0.8" d="M806 169 C786.92 181.69 781.65 196.57 789 217"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.69" stroke-width="2" d="M500 305 C587.6600000000001 349.28000000000003 663.3000000000001 349.59000000000003 744 306"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C755.52 263.34000000000003 778.15 237.92000000000002 817 224"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C778.92 296.46 799.6899999999999 277.86 811 246"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C778.2 269.1 814.47 255.45999999999998 861 262"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C783.5999999999999 321.29999999999995 816.15 318.2 849 296"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C775.5 292.5 801.85 294.05 829 311"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C772.62 345.06 805.7900000000001 362.11 851 361"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C783.78 312.66 808.89 330.95 825 365"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.44" stroke-width="1.3" d="M744 306 C750.84 337.32 766.34 356.54 794 368"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.2" stroke-width="0.8" d="M817 224 C808.9 230.29999999999998 807.04 237.12 811 246"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.2" stroke-width="0.8" d="M861 262 C847.5 271 843.7800000000001 281.53999999999996 849 296"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.2" stroke-width="0.8" d="M829 311 C823.42 334.94 830.24 350.44 851 361"/><path data-group="2" style="--ink:#c9a7ff;--opacity:0.2" stroke-width="0.8" d="M825 365 C813.0300000000001 357.71 803.4200000000001 358.64 794 368"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.69" stroke-width="2" d="M500 305 C538.88 373.94 589.4100000000001 408.03999999999996 663 415"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C700.8000000000001 377.2 739.86 364.18 789 373"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C705.6600000000001 429.58000000000004 740.07 424.93 774 400"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C698.82 408.34 725.79 416.09 750 440"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C695.94 454.42 732.21 470.23 780 466"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C704.76 425.62 729.87 447.32 744 485"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C664.8 449.2 677.8199999999999 472.14 705 489"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C700.62 447.04 715.5 482.07000000000005 711 528"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.44" stroke-width="1.3" d="M663 415 C644.82 451.36 644.82 482.67 663 516"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.2" stroke-width="0.8" d="M789 373 C776.3100000000001 378.67 771.6600000000001 387.03999999999996 774 400"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.2" stroke-width="0.8" d="M750 440 C753.78 457.46000000000004 763.08 465.52000000000004 780 466"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.2" stroke-width="0.8" d="M744 485 C728.88 475.90999999999997 716.79 477.15 705 489"/><path data-group="3" style="--ink:#6ee7dc;--opacity:0.2" stroke-width="0.8" d="M711 528 C696.96 510.71999999999997 682.08 507.00000000000006 663 516"/><path data-group="4" style="--ink:#ffc487;--opacity:0.69" stroke-width="2" d="M500 305 C456.44 339.02 438.15000000000003 377.46 441 429"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C471.24 448.08000000000004 485.5 471.64000000000004 487 505"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C423.18 476.34 427.21 515.09 454 554"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C447.3 470.4 437.38 501.09 409 528"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C412.74 446.82 399.41 468.83 398 500"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C413.82 469.14 381.27 487.42999999999995 336 488"/><path data-group="4" style="--ink:#ffc487;--opacity:0.44" stroke-width="1.3" d="M441 429 C402.47999999999996 418.74 372.40999999999997 424.94 344 449"/><path data-group="4" style="--ink:#ffc487;--opacity:0.2" stroke-width="0.8" d="M487 505 C461.89 513.73 451.65999999999997 528.9200000000001 454 554"/><path data-group="4" style="--ink:#ffc487;--opacity:0.2" stroke-width="0.8" d="M409 528 C412.6 514.9499999999999 409.19 506.27 398 500"/><path data-group="4" style="--ink:#ffc487;--opacity:0.2" stroke-width="0.8" d="M336 488 C349.40999999999997 476.12 351.89 464.03000000000003 344 449"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.69" stroke-width="2" d="M500 305 C418.46000000000004 281.78000000000003 354.29 293.87 293 344"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C296.6 388.1 283.89 419.72 252 446"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C258.8 353 238.34 370.98 227 402"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C264.74 386.48 230.64000000000001 406.01 183 407"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C251.95999999999998 334.28 220.34 341.71999999999997 191 368"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C237.38 358.76 193.98 349.77 153 315"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C259.88 308.54 224.85 295.52000000000004 180 302"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.44" stroke-width="1.3" d="M293 344 C254.83999999999997 332.47999999999996 232.51999999999998 311.4 221 276"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.2" stroke-width="0.8" d="M252 446 C254.88 423.41 247.13 409.77 227 402"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.2" stroke-width="0.8" d="M183 407 C196.41 395.12 198.89000000000001 383.03000000000003 191 368"/><path data-group="5" style="--ink:#f3abdc;--opacity:0.2" stroke-width="0.8" d="M153 315 C166.23 317.61 174.6 313.58000000000004 180 302"/><path data-group="6" style="--ink:#c5e890;--opacity:0.69" stroke-width="2" d="M500 305 C449.59999999999997 239.3 392.25 211.39999999999998 315 215"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C287.1 254.60000000000002 254.23999999999998 272.27 209 272"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C278.82 198.26000000000002 248.13000000000002 199.19 216 218"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C262.26 230.12 220.72 222.37 181 190"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C295.56 172.88000000000002 267.65999999999997 150.56 225 143"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C283.14000000000004 194.48000000000002 268.26 169.37 267 134"/><path data-group="6" style="--ink:#c5e890;--opacity:0.44" stroke-width="1.3" d="M315 215 C325.08 163.33999999999997 314.23 124.27999999999999 280 89"/><path data-group="6" style="--ink:#c5e890;--opacity:0.2" stroke-width="0.8" d="M209 272 C226.10000000000002 254.45 228.27 237.70999999999998 216 218"/><path data-group="6" style="--ink:#c5e890;--opacity:0.2" stroke-width="0.8" d="M181 190 C209.53 184.96 223.17 170.39 225 143"/><path data-group="6" style="--ink:#c5e890;--opacity:0.2" stroke-width="0.8" d="M267 134 C283.83 121.31 287.85999999999996 107.36 280 89"/>
+          </svg>
+          <button type="button" class="neuron network-root" style="--x:50%;--y:50.833333333333336%" aria-label="Codex · показать всю сеть">Codex</button>
+          <button type="button" class="neuron hub" data-select="0" data-group="0" style="--x:50.3%;--y:28%;--ink:#98f4b4" aria-label="Базовые навыки" aria-pressed="false" title="Базовые навыки"><span></span></button>
+          <a class="neuron leaf" data-group="0" href="#tool-0-1" style="--x:44.4%;--y:20.166666666666668%;--ink:#98f4b4" aria-label="Superpowers" title="Superpowers"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-2" style="--x:44.3%;--y:12.833333333333334%;--ink:#98f4b4" aria-label="Everything Claude Code" title="Everything Claude Code"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-3" style="--x:46.3%;--y:14.5%;--ink:#98f4b4" aria-label="Antigravity Awesome Skills" title="Antigravity Awesome Skills"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-4" style="--x:49.7%;--y:7.5%;--ink:#98f4b4" aria-label="Agent Skills" title="Agent Skills"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-5" style="--x:51.9%;--y:10.833333333333334%;--ink:#98f4b4" aria-label="Matt Pocock Skills" title="Matt Pocock Skills"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-6" style="--x:53.3%;--y:14.666666666666666%;--ink:#98f4b4" aria-label="OpenAI Skills" title="OpenAI Skills"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-7" style="--x:58.5%;--y:13.833333333333334%;--ink:#98f4b4" aria-label="Anthropic Skills" title="Anthropic Skills"><span></span></a>
+          <a class="neuron leaf" data-group="0" href="#tool-0-8" style="--x:58%;--y:17.5%;--ink:#98f4b4" aria-label="Ponytail" title="Ponytail"><span></span></a>
+          <button type="button" class="neuron hub" data-select="1" data-group="1" style="--x:68.1%;--y:34%;--ink:#91c5ff" aria-label="План и контекст" aria-pressed="false" title="План и контекст"><span></span></button>
+          <a class="neuron leaf" data-group="1" href="#tool-1-1" style="--x:70.1%;--y:18%;--ink:#91c5ff" aria-label="Serena" title="Serena"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-2" style="--x:73.7%;--y:13.5%;--ink:#91c5ff" aria-label="Graphify" title="Graphify"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-3" style="--x:75.5%;--y:19.5%;--ink:#91c5ff" aria-label="Beads" title="Beads"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-4" style="--x:76.6%;--y:27.5%;--ink:#91c5ff" aria-label="Claude Context" title="Claude Context"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-5" style="--x:80.6%;--y:28.166666666666668%;--ink:#91c5ff" aria-label="Context7" title="Context7"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-6" style="--x:78.9%;--y:36.166666666666664%;--ink:#91c5ff" aria-label="Spec Kit" title="Spec Kit"><span></span></a>
+          <a class="neuron leaf" data-group="1" href="#tool-1-7" style="--x:76%;--y:40.5%;--ink:#91c5ff" aria-label="OpenSpec" title="OpenSpec"><span></span></a>
+          <button type="button" class="neuron hub" data-select="2" data-group="2" style="--x:74.4%;--y:51%;--ink:#c9a7ff" aria-label="Несколько агентов" aria-pressed="false" title="Несколько агентов"><span></span></button>
+          <a class="neuron leaf" data-group="2" href="#tool-2-1" style="--x:81.7%;--y:37.333333333333336%;--ink:#c9a7ff" aria-label="Oh My Codex" title="Oh My Codex"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-2" style="--x:81.1%;--y:41%;--ink:#c9a7ff" aria-label="BMAD Method" title="BMAD Method"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-3" style="--x:86.1%;--y:43.666666666666664%;--ink:#c9a7ff" aria-label="Codex Subagents" title="Codex Subagents"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-4" style="--x:84.9%;--y:49.333333333333336%;--ink:#c9a7ff" aria-label="Simota Agent Skills" title="Simota Agent Skills"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-5" style="--x:82.9%;--y:51.833333333333336%;--ink:#c9a7ff" aria-label="Compound Engineering" title="Compound Engineering"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-6" style="--x:85.1%;--y:60.166666666666664%;--ink:#c9a7ff" aria-label="Vibe Kanban" title="Vibe Kanban"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-7" style="--x:82.5%;--y:60.833333333333336%;--ink:#c9a7ff" aria-label="Agent Orchestrator" title="Agent Orchestrator"><span></span></a>
+          <a class="neuron leaf" data-group="2" href="#tool-2-8" style="--x:79.4%;--y:61.333333333333336%;--ink:#c9a7ff" aria-label="Gastown" title="Gastown"><span></span></a>
+          <button type="button" class="neuron hub" data-select="3" data-group="3" style="--x:66.3%;--y:69.16666666666667%;--ink:#6ee7dc" aria-label="Сайты и UI" aria-pressed="false" title="Сайты и UI"><span></span></button>
+          <a class="neuron leaf" data-group="3" href="#tool-3-1" style="--x:78.9%;--y:62.166666666666664%;--ink:#6ee7dc" aria-label="UI UX Pro Max" title="UI UX Pro Max"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-2" style="--x:77.4%;--y:66.66666666666667%;--ink:#6ee7dc" aria-label="Taste Skill" title="Taste Skill"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-3" style="--x:75%;--y:73.33333333333333%;--ink:#6ee7dc" aria-label="Hallmark" title="Hallmark"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-4" style="--x:78%;--y:77.66666666666667%;--ink:#6ee7dc" aria-label="Vercel Agent Skills" title="Vercel Agent Skills"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-5" style="--x:74.4%;--y:80.83333333333333%;--ink:#6ee7dc" aria-label="Magic MCP" title="Magic MCP"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-6" style="--x:70.5%;--y:81.5%;--ink:#6ee7dc" aria-label="Figma Context MCP" title="Figma Context MCP"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-7" style="--x:71.1%;--y:88%;--ink:#6ee7dc" aria-label="Leorick Codex Skills" title="Leorick Codex Skills"><span></span></a>
+          <a class="neuron leaf" data-group="3" href="#tool-3-8" style="--x:66.3%;--y:86%;--ink:#6ee7dc" aria-label="Remotion Skills" title="Remotion Skills"><span></span></a>
+          <button type="button" class="neuron hub" data-select="4" data-group="4" style="--x:44.1%;--y:71.5%;--ink:#ffc487" aria-label="Игры и графика" aria-pressed="false" title="Игры и графика"><span></span></button>
+          <a class="neuron leaf" data-group="4" href="#tool-4-1" style="--x:48.7%;--y:84.16666666666667%;--ink:#ffc487" aria-label="Unity MCP" title="Unity MCP"><span></span></a>
+          <a class="neuron leaf" data-group="4" href="#tool-4-2" style="--x:45.4%;--y:92.33333333333333%;--ink:#ffc487" aria-label="Godot MCP" title="Godot MCP"><span></span></a>
+          <a class="neuron leaf" data-group="4" href="#tool-4-3" style="--x:40.9%;--y:88%;--ink:#ffc487" aria-label="Unreal MCP" title="Unreal MCP"><span></span></a>
+          <a class="neuron leaf" data-group="4" href="#tool-4-4" style="--x:39.8%;--y:83.33333333333333%;--ink:#ffc487" aria-label="Blender MCP" title="Blender MCP"><span></span></a>
+          <a class="neuron leaf" data-group="4" href="#tool-4-5" style="--x:33.6%;--y:81.33333333333333%;--ink:#ffc487" aria-label="OpenGame" title="OpenGame"><span></span></a>
+          <a class="neuron leaf" data-group="4" href="#tool-4-6" style="--x:34.4%;--y:74.83333333333333%;--ink:#ffc487" aria-label="Aseprite MCP" title="Aseprite MCP"><span></span></a>
+          <button type="button" class="neuron hub" data-select="5" data-group="5" style="--x:29.3%;--y:57.333333333333336%;--ink:#f3abdc" aria-label="Приложения и боты" aria-pressed="false" title="Приложения и боты"><span></span></button>
+          <a class="neuron leaf" data-group="5" href="#tool-5-1" style="--x:25.2%;--y:74.33333333333333%;--ink:#f3abdc" aria-label="n8n Skills" title="n8n Skills"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-2" style="--x:22.7%;--y:67%;--ink:#f3abdc" aria-label="n8n MCP" title="n8n MCP"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-3" style="--x:18.3%;--y:67.83333333333333%;--ink:#f3abdc" aria-label="Expo Skills" title="Expo Skills"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-4" style="--x:19.1%;--y:61.333333333333336%;--ink:#f3abdc" aria-label="XcodeBuildMCP" title="XcodeBuildMCP"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-5" style="--x:15.3%;--y:52.5%;--ink:#f3abdc" aria-label="Microsoft Skills" title="Microsoft Skills"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-6" style="--x:18%;--y:50.333333333333336%;--ink:#f3abdc" aria-label="Supabase MCP" title="Supabase MCP"><span></span></a>
+          <a class="neuron leaf" data-group="5" href="#tool-5-7" style="--x:22.1%;--y:46%;--ink:#f3abdc" aria-label="Composio Codex Skills" title="Composio Codex Skills"><span></span></a>
+          <button type="button" class="neuron hub" data-select="6" data-group="6" style="--x:31.5%;--y:35.833333333333336%;--ink:#c5e890" aria-label="Тесты и выпуск" aria-pressed="false" title="Тесты и выпуск"><span></span></button>
+          <a class="neuron leaf" data-group="6" href="#tool-6-1" style="--x:20.9%;--y:45.333333333333336%;--ink:#c5e890" aria-label="Playwright MCP" title="Playwright MCP"><span></span></a>
+          <a class="neuron leaf" data-group="6" href="#tool-6-2" style="--x:21.6%;--y:36.333333333333336%;--ink:#c5e890" aria-label="Chrome DevTools MCP" title="Chrome DevTools MCP"><span></span></a>
+          <a class="neuron leaf" data-group="6" href="#tool-6-3" style="--x:18.1%;--y:31.666666666666668%;--ink:#c5e890" aria-label="Agent Browser" title="Agent Browser"><span></span></a>
+          <a class="neuron leaf" data-group="6" href="#tool-6-4" style="--x:22.5%;--y:23.833333333333332%;--ink:#c5e890" aria-label="Semgrep" title="Semgrep"><span></span></a>
+          <a class="neuron leaf" data-group="6" href="#tool-6-5" style="--x:26.7%;--y:22.333333333333332%;--ink:#c5e890" aria-label="Reviewdog" title="Reviewdog"><span></span></a>
+          <a class="neuron leaf" data-group="6" href="#tool-6-6" style="--x:28%;--y:14.833333333333334%;--ink:#c5e890" aria-label="Promptfoo" title="Promptfoo"><span></span></a>
+        </div>
+        <div class="network-key" aria-label="Выбрать кластер">
+          <button type="button" data-select="0" data-group="0" style="--ink:#98f4b4" aria-pressed="false">Базовые навыки</button>
+          <button type="button" data-select="1" data-group="1" style="--ink:#91c5ff" aria-pressed="false">План и контекст</button>
+          <button type="button" data-select="2" data-group="2" style="--ink:#c9a7ff" aria-pressed="false">Несколько агентов</button>
+          <button type="button" data-select="3" data-group="3" style="--ink:#6ee7dc" aria-pressed="false">Сайты и UI</button>
+          <button type="button" data-select="4" data-group="4" style="--ink:#ffc487" aria-pressed="false">Игры и графика</button>
+          <button type="button" data-select="5" data-group="5" style="--ink:#f3abdc" aria-pressed="false">Приложения и боты</button>
+          <button type="button" data-select="6" data-group="6" style="--ink:#c5e890" aria-pressed="false">Тесты и выпуск</button>
+        </div>
+        <div class="network-panel" data-panel="0" style="--ink:#98f4b4" hidden>
+          <h3>Базовые навыки</h3>
+          <ul>
+            <li><a href="#tool-0-1">Superpowers</a></li>
+            <li><a href="#tool-0-2">Everything Claude Code</a></li>
+            <li><a href="#tool-0-3">Antigravity Awesome Skills</a></li>
+            <li><a href="#tool-0-4">Agent Skills</a></li>
+            <li><a href="#tool-0-5">Matt Pocock Skills</a></li>
+            <li><a href="#tool-0-6">OpenAI Skills</a></li>
+            <li><a href="#tool-0-7">Anthropic Skills</a></li>
+            <li><a href="#tool-0-8">Ponytail</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="1" style="--ink:#91c5ff" hidden>
+          <h3>План и контекст</h3>
+          <ul>
+            <li><a href="#tool-1-1">Serena</a></li>
+            <li><a href="#tool-1-2">Graphify</a></li>
+            <li><a href="#tool-1-3">Beads</a></li>
+            <li><a href="#tool-1-4">Claude Context</a></li>
+            <li><a href="#tool-1-5">Context7</a></li>
+            <li><a href="#tool-1-6">Spec Kit</a></li>
+            <li><a href="#tool-1-7">OpenSpec</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="2" style="--ink:#c9a7ff" hidden>
+          <h3>Несколько агентов</h3>
+          <ul>
+            <li><a href="#tool-2-1">Oh My Codex</a></li>
+            <li><a href="#tool-2-2">BMAD Method</a></li>
+            <li><a href="#tool-2-3">Codex Subagents</a></li>
+            <li><a href="#tool-2-4">Simota Agent Skills</a></li>
+            <li><a href="#tool-2-5">Compound Engineering</a></li>
+            <li><a href="#tool-2-6">Vibe Kanban</a></li>
+            <li><a href="#tool-2-7">Agent Orchestrator</a></li>
+            <li><a href="#tool-2-8">Gastown</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="3" style="--ink:#6ee7dc" hidden>
+          <h3>Сайты и UI</h3>
+          <ul>
+            <li><a href="#tool-3-1">UI UX Pro Max</a></li>
+            <li><a href="#tool-3-2">Taste Skill</a></li>
+            <li><a href="#tool-3-3">Hallmark</a></li>
+            <li><a href="#tool-3-4">Vercel Agent Skills</a></li>
+            <li><a href="#tool-3-5">Magic MCP</a></li>
+            <li><a href="#tool-3-6">Figma Context MCP</a></li>
+            <li><a href="#tool-3-7">Leorick Codex Skills</a></li>
+            <li><a href="#tool-3-8">Remotion Skills</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="4" style="--ink:#ffc487" hidden>
+          <h3>Игры и графика</h3>
+          <ul>
+            <li><a href="#tool-4-1">Unity MCP</a></li>
+            <li><a href="#tool-4-2">Godot MCP</a></li>
+            <li><a href="#tool-4-3">Unreal MCP</a></li>
+            <li><a href="#tool-4-4">Blender MCP</a></li>
+            <li><a href="#tool-4-5">OpenGame</a></li>
+            <li><a href="#tool-4-6">Aseprite MCP</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="5" style="--ink:#f3abdc" hidden>
+          <h3>Приложения и боты</h3>
+          <ul>
+            <li><a href="#tool-5-1">n8n Skills</a></li>
+            <li><a href="#tool-5-2">n8n MCP</a></li>
+            <li><a href="#tool-5-3">Expo Skills</a></li>
+            <li><a href="#tool-5-4">XcodeBuildMCP</a></li>
+            <li><a href="#tool-5-5">Microsoft Skills</a></li>
+            <li><a href="#tool-5-6">Supabase MCP</a></li>
+            <li><a href="#tool-5-7">Composio Codex Skills</a></li>
+          </ul>
+        </div>
+        <div class="network-panel" data-panel="6" style="--ink:#c5e890" hidden>
+          <h3>Тесты и выпуск</h3>
+          <ul>
+            <li><a href="#tool-6-1">Playwright MCP</a></li>
+            <li><a href="#tool-6-2">Chrome DevTools MCP</a></li>
+            <li><a href="#tool-6-3">Agent Browser</a></li>
+            <li><a href="#tool-6-4">Semgrep</a></li>
+            <li><a href="#tool-6-5">Reviewdog</a></li>
+            <li><a href="#tool-6-6">Promptfoo</a></li>
+          </ul>
+        </div>
       </div>
+      <noscript><p><a href="#catalog">Перейти к списку инструментов</a></p></noscript>
     </section>
     <section class="route-section" aria-labelledby="routes-title">
       <h2 id="routes-title">Что ты создаёшь?</h2>
@@ -757,7 +841,29 @@
       card.scrollIntoView({ block: "nearest" });
     }
 
-    document.querySelectorAll(".map-tools a").forEach(link => {
+    const network = document.querySelector(".network");
+    const graphItems = network.querySelectorAll(".network-field [data-group]");
+    const selectors = network.querySelectorAll("[data-select]");
+    const panels = network.querySelectorAll("[data-panel]");
+    let activeGroup = null;
+
+    function selectGroup(group) {
+      activeGroup = activeGroup === group ? null : group;
+      graphItems.forEach(item => {
+        item.classList.toggle("muted", activeGroup !== null && item.dataset.group !== activeGroup);
+        item.classList.toggle("active", activeGroup !== null && item.dataset.group === activeGroup);
+      });
+      selectors.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.group === activeGroup)));
+      panels.forEach(panel => { panel.hidden = panel.dataset.panel !== activeGroup; });
+    }
+
+    selectors.forEach(button => {
+      button.addEventListener("click", () => selectGroup(button.dataset.group));
+    });
+    network.querySelector(".network-root").addEventListener("click", () => selectGroup(null));
+    network.hidden = false;
+
+    network.querySelectorAll('a[href^="#tool-"]').forEach(link => {
       link.addEventListener("click", () => {
         if (link.hash === window.location.hash) revealTool();
       });

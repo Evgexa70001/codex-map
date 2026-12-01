@@ -285,6 +285,29 @@
     @media (prefers-reduced-motion: reduce) {
       .network-field path, .neuron { transition: none; }
     }
+    .repo-metric-note { max-width: 62ch; margin: .55rem 0 0; color: var(--muted); font-size: .875rem; }
+    .repo-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem .4rem;
+      grid-column: 1 / -1;
+      margin-top: .35rem;
+      font-size: .8125rem;
+      font-weight: 500;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .repo-metrics > span {
+      max-width: 100%;
+      padding: .18rem .4rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: var(--base);
+      color: var(--muted);
+    }
+    .repo-stars > span { color: var(--amber); }
+    .repo-downloads > span { color: var(--blue); }
+    .network-panel .repo-metrics { margin: 0 0 .45rem; }
   </style>
 </head>
 <body id="top">
@@ -388,86 +411,86 @@
         <div class="network-panel" data-panel="0" style="--ink:#98f4b4" hidden>
           <h3>Базовые навыки</h3>
           <ul>
-            <li><a href="#tool-0-1">Superpowers</a></li>
-            <li><a href="#tool-0-2">Everything Claude Code</a></li>
-            <li><a href="#tool-0-3">Antigravity Awesome Skills</a></li>
-            <li><a href="#tool-0-4">Agent Skills</a></li>
-            <li><a href="#tool-0-5">Matt Pocock Skills</a></li>
-            <li><a href="#tool-0-6">OpenAI Skills</a></li>
-            <li><a href="#tool-0-7">Anthropic Skills</a></li>
-            <li><a href="#tool-0-8">Ponytail</a></li>
+            <li><a href="#tool-0-1">Superpowers</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 330 522 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-0-2">Everything Claude Code</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 314 493 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 110 331 скачиваний</span></span></li>
+            <li><a href="#tool-0-3">Antigravity Awesome Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 50 681 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 393 скачиваний</span></span></li>
+            <li><a href="#tool-0-4">Agent Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 121 841 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-0-5">Matt Pocock Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 337 125 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-0-6">OpenAI Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 29 260 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-0-7">Anthropic Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 203 231 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-0-8">Ponytail</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 202 902 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="1" style="--ink:#91c5ff" hidden>
           <h3>План и контекст</h3>
           <ul>
-            <li><a href="#tool-1-1">Serena</a></li>
-            <li><a href="#tool-1-2">Graphify</a></li>
-            <li><a href="#tool-1-3">Beads</a></li>
-            <li><a href="#tool-1-4">Claude Context</a></li>
-            <li><a href="#tool-1-5">Context7</a></li>
-            <li><a href="#tool-1-6">Spec Kit</a></li>
-            <li><a href="#tool-1-7">OpenSpec</a></li>
+            <li><a href="#tool-1-1">Serena</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 31 879 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 822 скачиваний</span></span></li>
+            <li><a href="#tool-1-2">Graphify</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 155 857 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 18 631 скачиваний</span></span></li>
+            <li><a href="#tool-1-3">Beads</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 29 293 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 2 495 738 скачиваний</span></span></li>
+            <li><a href="#tool-1-4">Claude Context</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 12 748 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-1-5">Context7</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 65 755 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 952 скачиваний</span></span></li>
+            <li><a href="#tool-1-6">Spec Kit</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 153 337 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 956 265 скачиваний</span></span></li>
+            <li><a href="#tool-1-7">OpenSpec</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 76 194 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 121 927 скачиваний</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="2" style="--ink:#c9a7ff" hidden>
           <h3>Несколько агентов</h3>
           <ul>
-            <li><a href="#tool-2-1">Oh My Codex</a></li>
-            <li><a href="#tool-2-2">BMAD Method</a></li>
-            <li><a href="#tool-2-3">Codex Subagents</a></li>
-            <li><a href="#tool-2-4">Simota Agent Skills</a></li>
-            <li><a href="#tool-2-5">Compound Engineering</a></li>
-            <li><a href="#tool-2-6">Vibe Kanban</a></li>
-            <li><a href="#tool-2-7">Agent Orchestrator</a></li>
-            <li><a href="#tool-2-8">Gastown</a></li>
+            <li><a href="#tool-2-1">Oh My Codex</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 33 884 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 223 037 скачиваний</span></span></li>
+            <li><a href="#tool-2-2">BMAD Method</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 56 019 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 190 скачиваний</span></span></li>
+            <li><a href="#tool-2-3">Codex Subagents</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 547 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-2-4">Simota Agent Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 106 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-2-5">Compound Engineering</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 26 293 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-2-6">Vibe Kanban</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 28 879 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 47 416 скачиваний</span></span></li>
+            <li><a href="#tool-2-7">Agent Orchestrator</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 15 365 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 4 430 946 скачиваний</span></span></li>
+            <li><a href="#tool-2-8">Gastown</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 18 959 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 14 219 скачиваний</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="3" style="--ink:#6ee7dc" hidden>
           <h3>Сайты и UI</h3>
           <ul>
-            <li><a href="#tool-3-1">UI UX Pro Max</a></li>
-            <li><a href="#tool-3-2">Taste Skill</a></li>
-            <li><a href="#tool-3-3">Hallmark</a></li>
-            <li><a href="#tool-3-4">Vercel Agent Skills</a></li>
-            <li><a href="#tool-3-5">Magic MCP</a></li>
-            <li><a href="#tool-3-6">Figma Context MCP</a></li>
-            <li><a href="#tool-3-7">Leorick Codex Skills</a></li>
-            <li><a href="#tool-3-8">Remotion Skills</a></li>
+            <li><a href="#tool-3-1">UI UX Pro Max</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 156 927 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 8 597 скачиваний</span></span></li>
+            <li><a href="#tool-3-2">Taste Skill</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 124 129 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 760 скачиваний</span></span></li>
+            <li><a href="#tool-3-3">Hallmark</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 64 325 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-3-4">Vercel Agent Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 35 312 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 46 845 скачиваний</span></span></li>
+            <li><a href="#tool-3-5">Magic MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 712 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 143 скачиваний</span></span></li>
+            <li><a href="#tool-3-6">Figma Context MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 16 358 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-3-7">Leorick Codex Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 14 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-3-8">Remotion Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 8 556 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="4" style="--ink:#ffc487" hidden>
           <h3>Игры и графика</h3>
           <ul>
-            <li><a href="#tool-4-1">Unity MCP</a></li>
-            <li><a href="#tool-4-2">Godot MCP</a></li>
-            <li><a href="#tool-4-3">Unreal MCP</a></li>
-            <li><a href="#tool-4-4">Blender MCP</a></li>
-            <li><a href="#tool-4-5">OpenGame</a></li>
-            <li><a href="#tool-4-6">Aseprite MCP</a></li>
+            <li><a href="#tool-4-1">Unity MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 16 339 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 13 474 скачиваний</span></span></li>
+            <li><a href="#tool-4-2">Godot MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 855 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-4-3">Unreal MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 2 135 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-4-4">Blender MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 36 645 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-4-5">OpenGame</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 4 515 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-4-6">Aseprite MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 1 091 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="5" style="--ink:#f3abdc" hidden>
           <h3>Приложения · Telegram-боты и автоматизация</h3>
           <ul>
-            <li><a href="#tool-5-1">n8n Skills</a></li>
-            <li><a href="#tool-5-2">n8n MCP</a></li>
-            <li><a href="#tool-5-3">Expo Skills</a></li>
-            <li><a href="#tool-5-4">XcodeBuildMCP</a></li>
-            <li><a href="#tool-5-5">Microsoft Skills</a></li>
-            <li><a href="#tool-5-6">Supabase MCP</a></li>
-            <li><a href="#tool-5-7">Composio Codex Skills</a></li>
+            <li><a href="#tool-5-1">n8n Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 745 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 9 996 скачиваний</span></span></li>
+            <li><a href="#tool-5-2">n8n MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 23 332 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 060 скачиваний</span></span></li>
+            <li><a href="#tool-5-3">Expo Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 4 278 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-5-4">XcodeBuildMCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 616 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 48 135 скачиваний</span></span></li>
+            <li><a href="#tool-5-5">Microsoft Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 3 299 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-5-6">Supabase MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 3 031 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-5-7">Composio Codex Skills</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 17 488 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
           </ul>
         </div>
         <div class="network-panel" data-panel="6" style="--ink:#c5e890" hidden>
           <h3>Тесты и выпуск</h3>
           <ul>
-            <li><a href="#tool-6-1">Playwright MCP</a></li>
-            <li><a href="#tool-6-2">Chrome DevTools MCP</a></li>
-            <li><a href="#tool-6-3">Agent Browser</a></li>
-            <li><a href="#tool-6-4">Semgrep</a></li>
-            <li><a href="#tool-6-5">Reviewdog</a></li>
-            <li><a href="#tool-6-6">Promptfoo</a></li>
+            <li><a href="#tool-6-1">Playwright MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 40 395 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 99 478 скачиваний</span></span></li>
+            <li><a href="#tool-6-2">Chrome DevTools MCP</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 60 082 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span></li>
+            <li><a href="#tool-6-3">Agent Browser</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 54 974 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 966 864 скачиваний</span></span></li>
+            <li><a href="#tool-6-4">Semgrep</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 18 125 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 60 920 скачиваний</span></span></li>
+            <li><a href="#tool-6-5">Reviewdog</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 9 782 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 148 002 517 скачиваний</span></span></li>
+            <li><a href="#tool-6-6">Promptfoo</a><span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 27 901 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 2 686 скачиваний</span></span></li>
           </ul>
         </div>
       </div>
@@ -485,6 +508,7 @@
     </section>
     <div class="catalog-header" id="catalog">
       <h2>Каталог инструментов</h2>
+      <p class="repo-metric-note">Данные GitHub на <time datetime="2026-12-01">1 декабря 2026</time>. Скачивания суммируются по файлам всех опубликованных релизов. Клоны, ZIP исходников и установки из реестров в этот счётчик не входят.</p>
       <ul class="legend" aria-label="Область применения">
         <li class="G">Глобально</li>
         <li class="P">В проекте</li>
@@ -495,49 +519,65 @@
       <h2>1. Базовые навыки — выбери одну методологию</h2>
       <div class="nodes">
         <details class="G" id="tool-0-1">
-          <summary title="Основная методология; не смешивать автоматически с BMAD и ECC">Superpowers<small>Skill · Глобально<br>Планирование, TDD и отладка</small></summary>
+          <summary title="Основная методология; не смешивать автоматически с BMAD и ECC">Superpowers<small>Skill · Глобально<br>Планирование, TDD и отладка</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 330 522 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Основная методология; не смешивать автоматически с BMAD и ECC</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/obra/superpowers">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-0-2">
-          <summary title="Альтернатива основному набору; брать только совместимые с Codex части">Everything Claude Code<small>Пакет · В проекте<br>Правила, память, роли</small></summary>
+          <summary title="Альтернатива основному набору; брать только совместимые с Codex части">Everything Claude Code<small>Пакет · В проекте<br>Правила, память, роли</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 314 493 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 110 331 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Альтернатива основному набору; брать только совместимые с Codex части</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/affaan-m/everything-claude-code">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-0-3">
-          <summary title="Выбирать отдельные SKILL.md, не весь каталог">Antigravity Awesome Skills<small>Каталог Skills · В проекте<br>Поиск узких навыков</small></summary>
+          <summary title="Выбирать отдельные SKILL.md, не весь каталог">Antigravity Awesome Skills<small>Каталог Skills · В проекте<br>Поиск узких навыков</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 50 681 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 393 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Выбирать отдельные SKILL.md, не весь каталог</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/sickn33/antigravity-awesome-skills">GitHub — инструкция автора</a>
         </details>
         <details class="G" id="tool-0-4">
-          <summary title="Дополнять Superpowers только непересекающимися навыками">Agent Skills<small>Skill · Глобально<br>Инженерные практики</small></summary>
+          <summary title="Дополнять Superpowers только непересекающимися навыками">Agent Skills<small>Skill · Глобально<br>Инженерные практики</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 121 841 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Дополнять Superpowers только непересекающимися навыками</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/addyosmani/agent-skills">GitHub — инструкция автора</a>
         </details>
         <details class="G" id="tool-0-5">
-          <summary title="Вызывать при сложных изменениях">Matt Pocock Skills<small>Skill · Глобально<br>Рефакторинг и инженерные решения</small></summary>
+          <summary title="Вызывать при сложных изменениях">Matt Pocock Skills<small>Skill · Глобально<br>Рефакторинг и инженерные решения</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 337 125 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Вызывать при сложных изменениях</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/mattpocock/skills">GitHub — инструкция автора</a>
         </details>
         <details class="G" id="tool-0-6">
-          <summary title="Установить только нужные навыки через установщик">OpenAI Skills<small>Skill · Глобально<br>Официальный каталог навыков</small></summary>
+          <summary title="Установить только нужные навыки через установщик">OpenAI Skills<small>Skill · Глобально<br>Официальный каталог навыков</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 29 260 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Установить только нужные навыки через установщик</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в ~/.agents/skills/</p>
           <a href="https://github.com/openai/skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-0-7">
-          <summary title="Проверить зависимости и переносимость">Anthropic Skills<small>Skill · В проекте<br>Работа с артефактами и специализированные задачи</small></summary>
+          <summary title="Проверить зависимости и переносимость">Anthropic Skills<small>Skill · В проекте<br>Работа с артефактами и специализированные задачи</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 203 231 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Проверить зависимости и переносимость</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/anthropics/skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-0-8">
-          <summary title="Использовать при избыточной архитектуре; проверить формат">Ponytail<small>Skill / правила · В проекте<br>Упрощение кода</small></summary>
+          <summary title="Использовать при избыточной архитектуре; проверить формат">Ponytail<small>Skill / правила · В проекте<br>Упрощение кода</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 202 902 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Использовать при избыточной архитектуре; проверить формат</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/DietrichGebert/ponytail">GitHub — инструкция автора</a>
@@ -548,43 +588,57 @@
       <h2>2. План и понимание кода</h2>
       <div class="nodes">
         <details class="P" id="tool-1-1">
-          <summary title="При росте кодовой базы; активировать правильный проект">Serena<small>MCP · В проекте<br>Навигация по символам кода</small></summary>
+          <summary title="При росте кодовой базы; активировать правильный проект">Serena<small>MCP · В проекте<br>Навигация по символам кода</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 31 879 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 822 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. При росте кодовой базы; активировать правильный проект</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/oraios/serena">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-1-2">
-          <summary title="При сложной архитектуре; проверить URL и формат интеграции">Graphify<small>CLI / контекст · В проекте<br>Граф связей проекта</small></summary>
+          <summary title="При сложной архитектуре; проверить URL и формат интеграции">Graphify<small>CLI / контекст · В проекте<br>Граф связей проекта</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 155 857 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 18 631 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. При сложной архитектуре; проверить URL и формат интеграции</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/Graphify-Labs/graphify">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-1-3">
-          <summary title="Инициализация на проект; не дублировать трекер без нужды">Beads<small>CLI · В проекте<br>Долговременное хранение задач</small></summary>
+          <summary title="Инициализация на проект; не дублировать трекер без нужды">Beads<small>CLI · В проекте<br>Долговременное хранение задач</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 29 293 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 2 495 738 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Инициализация на проект; не дублировать трекер без нужды</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/steveyegge/beads">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-1-4">
-          <summary title="Альтернатива или дополнение Serena; оценить передачу кода и стоимость индексации">Claude Context<small>MCP · В проекте<br>Семантический поиск кода</small></summary>
+          <summary title="Альтернатива или дополнение Serena; оценить передачу кода и стоимость индексации">Claude Context<small>MCP · В проекте<br>Семантический поиск кода</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 12 748 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Альтернатива или дополнение Serena; оценить передачу кода и стоимость индексации</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/zilliztech/claude-context">GitHub — инструкция автора</a>
         </details>
         <details class="G" id="tool-1-5">
-          <summary title="Использовать перед незнакомым API; не отправлять секреты">Context7<small>MCP · Глобально<br>Документация библиотек</small></summary>
+          <summary title="Использовать перед незнакомым API; не отправлять секреты">Context7<small>MCP · Глобально<br>Документация библиотек</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 65 755 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 952 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Использовать перед незнакомым API; не отправлять секреты</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/upstash/context7">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-1-6">
-          <summary title="Выбрать вместо OpenSpec для одного процесса требований">Spec Kit<small>CLI / шаблоны · В проекте<br>Спецификация нового проекта</small></summary>
+          <summary title="Выбрать вместо OpenSpec для одного процесса требований">Spec Kit<small>CLI / шаблоны · В проекте<br>Спецификация нового проекта</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 153 337 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 956 265 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Выбрать вместо OpenSpec для одного процесса требований</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/github/spec-kit">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-1-7">
-          <summary title="Особенно для существующего продукта; не дублировать Spec Kit">OpenSpec<small>CLI / шаблоны · В проекте<br>Спецификация изменений</small></summary>
+          <summary title="Особенно для существующего продукта; не дублировать Spec Kit">OpenSpec<small>CLI / шаблоны · В проекте<br>Спецификация изменений</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 76 194 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 121 927 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Особенно для существующего продукта; не дублировать Spec Kit</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/Fission-AI/OpenSpec">GitHub — инструкция автора</a>
@@ -595,49 +649,65 @@
       <h2>3. Несколько агентов — только для больших задач</h2>
       <div class="nodes">
         <details class="G" id="tool-2-1">
-          <summary title="Один главный оркестратор; сначала тест в песочнице">Oh My Codex<small>Оркестратор · Глобально<br>Координация задач Codex</small></summary>
+          <summary title="Один главный оркестратор; сначала тест в песочнице">Oh My Codex<small>Оркестратор · Глобально<br>Координация задач Codex</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 33 884 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 223 037 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Один главный оркестратор; сначала тест в песочнице</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/Yeachan-Heo/oh-my-codex">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-2-2">
-          <summary title="Для большого проекта вместо Superpowers как главной методологии">BMAD Method<small>Методология · В проекте<br>Роли аналитика и архитектора</small></summary>
+          <summary title="Для большого проекта вместо Superpowers как главной методологии">BMAD Method<small>Методология · В проекте<br>Роли аналитика и архитектора</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 56 019 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 190 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Для большого проекта вместо Superpowers как главной методологии</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/bmad-code-org/BMAD-METHOD">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-2-3">
-          <summary title="Выбирать 2–3 роли под задачу; проверить конфигурацию Codex">Codex Subagents<small>Агенты · В проекте<br>Специализированные исполнители</small></summary>
+          <summary title="Выбирать 2–3 роли под задачу; проверить конфигурацию Codex">Codex Subagents<small>Агенты · В проекте<br>Специализированные исполнители</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 547 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Выбирать 2–3 роли под задачу; проверить конфигурацию Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/VoltAgent/awesome-codex-subagents">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-2-4">
-          <summary title="Проверить совместимость Nexus; не совмещать оркестраторы">Simota Agent Skills<small>Skills / агенты · В проекте<br>Ролевые рабочие процессы</small></summary>
+          <summary title="Проверить совместимость Nexus; не совмещать оркестраторы">Simota Agent Skills<small>Skills / агенты · В проекте<br>Ролевые рабочие процессы</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 106 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Проверить совместимость Nexus; не совмещать оркестраторы</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/simota/agent-skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-2-5">
-          <summary title="Переносить только совместимые workflows">Compound Engineering<small>Пакет · В проекте<br>Накопление опыта и ревью</small></summary>
+          <summary title="Переносить только совместимые workflows">Compound Engineering<small>Пакет · В проекте<br>Накопление опыта и ревью</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 26 293 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Переносить только совместимые workflows</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/EveryInc/compound-engineering-plugin">GitHub — инструкция автора</a>
         </details>
         <details class="E" id="tool-2-6">
-          <summary title="Выбрать вместо другого диспетчера; проверить поддержку Codex">Vibe Kanban<small>Внешнее приложение · Внешний инструмент<br>Параллельные задачи через worktree</small></summary>
+          <summary title="Выбрать вместо другого диспетчера; проверить поддержку Codex">Vibe Kanban<small>Внешнее приложение · Внешний инструмент<br>Параллельные задачи через worktree</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 28 879 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 47 416 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Выбрать вместо другого диспетчера; проверить поддержку Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/BloopAI/vibe-kanban">GitHub — инструкция автора</a>
         </details>
         <details class="E" id="tool-2-7">
-          <summary title="Для независимых задач; проверить адаптер Codex">Agent Orchestrator<small>Внешний CLI · Внешний инструмент<br>Координация параллельных агентов</small></summary>
+          <summary title="Для независимых задач; проверить адаптер Codex">Agent Orchestrator<small>Внешний CLI · Внешний инструмент<br>Координация параллельных агентов</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 15 365 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 4 430 946 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Для независимых задач; проверить адаптер Codex</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/ComposioHQ/agent-orchestrator">GitHub — инструкция автора</a>
         </details>
         <details class="E" id="tool-2-8">
-          <summary title="Для крупных проектов, не для первого MVP">Gastown<small>Внешний CLI · Внешний инструмент<br>Многоагентная разработка</small></summary>
+          <summary title="Для крупных проектов, не для первого MVP">Gastown<small>Внешний CLI · Внешний инструмент<br>Многоагентная разработка</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 18 959 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 14 219 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Для крупных проектов, не для первого MVP</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/steveyegge/gastown">GitHub — инструкция автора</a>
@@ -648,49 +718,65 @@
       <h2>4А. Сайты и интерфейсы</h2>
       <div class="nodes">
         <details class="P" id="tool-3-1">
-          <summary title="Первый выбор для дизайна интерфейса">UI UX Pro Max<small>Skill · В проекте<br>Палитра, типографика, UX</small></summary>
+          <summary title="Первый выбор для дизайна интерфейса">UI UX Pro Max<small>Skill · В проекте<br>Палитра, типографика, UX</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 156 927 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 8 597 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Первый выбор для дизайна интерфейса</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-2">
-          <summary title="Альтернатива или точечное дополнение UI UX Pro Max">Taste Skill<small>Skill · В проекте<br>Улучшение визуального стиля</small></summary>
+          <summary title="Альтернатива или точечное дополнение UI UX Pro Max">Taste Skill<small>Skill · В проекте<br>Улучшение визуального стиля</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 124 129 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 760 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Альтернатива или точечное дополнение UI UX Pro Max</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/Leonxlnx/taste-skill">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-3">
-          <summary title="Применять на этапе визуального ревью; проверить формат">Hallmark<small>Skill · В проекте<br>Избегать шаблонного дизайна</small></summary>
+          <summary title="Применять на этапе визуального ревью; проверить формат">Hallmark<small>Skill · В проекте<br>Избегать шаблонного дизайна</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 64 325 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт. Применять на этапе визуального ревью; проверить формат</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/Nutlope/hallmark">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-4">
-          <summary title="Только если выбран соответствующий стек">Vercel Agent Skills<small>Skill · В проекте<br>React и Next.js</small></summary>
+          <summary title="Только если выбран соответствующий стек">Vercel Agent Skills<small>Skill · В проекте<br>React и Next.js</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 35 312 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 46 845 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт. Только если выбран соответствующий стек</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/vercel-labs/agent-skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-5">
-          <summary title="При необходимости компонентов; проверить ключ и тариф">Magic MCP<small>MCP · В проекте<br>Генерация UI-компонентов</small></summary>
+          <summary title="При необходимости компонентов; проверить ключ и тариф">Magic MCP<small>MCP · В проекте<br>Генерация UI-компонентов</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 712 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 143 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт. При необходимости компонентов; проверить ключ и тариф</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/21st-dev/magic-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-6">
-          <summary title="Только при наличии макета и доступа Figma">Figma Context MCP<small>MCP · В проекте<br>Перенос макета в код</small></summary>
+          <summary title="Только при наличии макета и доступа Figma">Figma Context MCP<small>MCP · В проекте<br>Перенос макета в код</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 16 358 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Только при наличии макета и доступа Figma</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/GLips/Figma-Context-MCP">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-7">
-          <summary title="Проверить наличие нужного навыка и лицензию">Leorick Codex Skills<small>Каталог Skills · В проекте<br>Поиск навыков интерфейса</small></summary>
+          <summary title="Проверить наличие нужного навыка и лицензию">Leorick Codex Skills<small>Каталог Skills · В проекте<br>Поиск навыков интерфейса</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 14 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Проверить наличие нужного навыка и лицензию</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/LeorickCoder/awesome-codex-skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-3-8">
-          <summary title="Если проект содержит видео на Remotion">Remotion Skills<small>Skill · В проекте<br>Видео и анимация</small></summary>
+          <summary title="Если проект содержит видео на Remotion">Remotion Skills<small>Skill · В проекте<br>Видео и анимация</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 8 556 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Если проект содержит видео на Remotion</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/remotion-dev/skills">GitHub — инструкция автора</a>
@@ -701,37 +787,49 @@
       <h2>4Б. Игры и графика</h2>
       <div class="nodes">
         <details class="P" id="tool-4-1">
-          <summary title="Установить интеграцию в Unity и MCP; не нужен Godot MCP">Unity MCP<small>MCP · В проекте<br>Управление Unity</small></summary>
+          <summary title="Установить интеграцию в Unity и MCP; не нужен Godot MCP">Unity MCP<small>MCP · В проекте<br>Управление Unity</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 16 339 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 13 474 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Установить интеграцию в Unity и MCP; не нужен Godot MCP</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/CoplayDev/unity-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-4-2">
-          <summary title="Нужен установленный Godot; выбрать один движок">Godot MCP<small>MCP · В проекте<br>Работа с Godot</small></summary>
+          <summary title="Нужен установленный Godot; выбрать один движок">Godot MCP<small>MCP · В проекте<br>Работа с Godot</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 855 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Нужен установленный Godot; выбрать один движок</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/Coding-Solo/godot-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-4-3">
-          <summary title="Плагин движка и сервер; проверить версию UE">Unreal MCP<small>MCP · В проекте<br>Работа с Unreal Engine</small></summary>
+          <summary title="Плагин движка и сервер; проверить версию UE">Unreal MCP<small>MCP · В проекте<br>Работа с Unreal Engine</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 2 135 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Плагин движка и сервер; проверить версию UE</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/chongdashu/unreal-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-4-4">
-          <summary title="Blender и дополнение; совместим с выбранным движком">Blender MCP<small>MCP · В проекте<br>3D-модели и сцены</small></summary>
+          <summary title="Blender и дополнение; совместим с выбранным движком">Blender MCP<small>MCP · В проекте<br>3D-модели и сцены</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 36 645 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Blender и дополнение; совместим с выбранным движком</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/ahujasid/blender-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-4-5">
-          <summary title="Экспериментально; проверить доступность и инструкции">OpenGame<small>Инструментарий · В проекте<br>Агентный процесс разработки игр</small></summary>
+          <summary title="Экспериментально; проверить доступность и инструкции">OpenGame<small>Инструментарий · В проекте<br>Агентный процесс разработки игр</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 4 515 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Экспериментально; проверить доступность и инструкции</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/nexu-io/opengame">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-4-6">
-          <summary title="Нужен Aseprite; для 2D вместо Blender при отсутствии 3D">Aseprite MCP<small>MCP · В проекте<br>Пиксельная графика</small></summary>
+          <summary title="Нужен Aseprite; для 2D вместо Blender при отсутствии 3D">Aseprite MCP<small>MCP · В проекте<br>Пиксельная графика</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 1 091 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Игра. Нужен Aseprite; для 2D вместо Blender при отсутствии 3D</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/diivi/aseprite-mcp">GitHub — инструкция автора</a>
@@ -744,19 +842,25 @@
       <p>Создай бота через <a href="https://t.me/BotFather">@BotFather</a>. Для своего кода используй <a href="https://core.telegram.org/bots/api">Telegram Bot API</a>. В n8n узел <a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.telegramtrigger/">Telegram Trigger</a> запускает сценарий по входящему событию, а <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/">узел Telegram</a> отправляет сообщения.</p>
       <div class="nodes">
         <details class="P" id="tool-5-1">
-          <summary title="Использовать вместе с n8n MCP">n8n Skills<small>Skill · В проекте<br>Проектирование сценариев для Telegram в n8n</small></summary>
+          <summary title="Использовать вместе с n8n MCP">n8n Skills<small>Skill · В проекте<br>Проектирование сценариев для Telegram в n8n</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 745 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 9 996 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Telegram-бот и его автоматизация. Использовать вместе с n8n MCP</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/czlonkowski/n8n-skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-2">
-          <summary title="Для управления нужен экземпляр n8n и разрешённый API">n8n MCP<small>MCP · В проекте<br>Документация узлов Telegram и управление сценариями n8n</small></summary>
+          <summary title="Для управления нужен экземпляр n8n и разрешённый API">n8n MCP<small>MCP · В проекте<br>Документация узлов Telegram и управление сценариями n8n</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 23 332 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 1 060 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Telegram-бот и его автоматизация. Для управления нужен экземпляр n8n и разрешённый API</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/czlonkowski/n8n-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-7">
-          <summary title="Подключать конкретный навык и нужные разрешения">Composio Codex Skills<small>Каталог Skills · В проекте<br>Интеграции внешних сервисов</small></summary>
+          <summary title="Подключать конкретный навык и нужные разрешения">Composio Codex Skills<small>Каталог Skills · В проекте<br>Интеграции внешних сервисов</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 17 488 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Telegram-бот и его автоматизация. Подключать конкретный навык и нужные разрешения</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/composio-community/awesome-codex-skills">GitHub — инструкция автора</a>
@@ -765,13 +869,17 @@
       <h3 id="mobile-apps">Мобильные приложения</h3>
       <div class="nodes">
         <details class="P" id="tool-5-3">
-          <summary title="Только для мобильного Expo-проекта">Expo Skills<small>Skill · В проекте<br>React Native и Expo</small></summary>
+          <summary title="Только для мобильного Expo-проекта">Expo Skills<small>Skill · В проекте<br>React Native и Expo</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 4 278 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Приложение. Только для мобильного Expo-проекта</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/expo/skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-4">
-          <summary title="Требуется macOS и Xcode; на Windows напрямую не работает">XcodeBuildMCP<small>MCP · В проекте<br>Сборка и тестирование iOS</small></summary>
+          <summary title="Требуется macOS и Xcode; на Windows напрямую не работает">XcodeBuildMCP<small>MCP · В проекте<br>Сборка и тестирование iOS</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 6 616 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 48 135 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Приложение. Требуется macOS и Xcode; на Windows напрямую не работает</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/cameroncooke/XcodeBuildMCP">GitHub — инструкция автора</a>
@@ -780,13 +888,17 @@
       <h3>Дополнительные инструменты для приложений и Telegram-ботов</h3>
       <div class="nodes">
         <details class="P" id="tool-5-5">
-          <summary title="Только при работе с соответствующими технологиями">Microsoft Skills<small>Skill · В проекте<br>SDK Microsoft</small></summary>
+          <summary title="Только при работе с соответствующими технологиями">Microsoft Skills<small>Skill · В проекте<br>SDK Microsoft</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 3 299 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Приложение или Telegram-бот. Только при работе с соответствующими технологиями</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/microsoft/skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-6">
-          <summary title="Тестовый проект и ограниченные права; не обязателен для SQLite">Supabase MCP<small>MCP · В проекте<br>База, авторизация, backend</small></summary>
+          <summary title="Тестовый проект и ограниченные права; не обязателен для SQLite">Supabase MCP<small>MCP · В проекте<br>База, авторизация, backend</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 3 031 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт, приложение или Telegram-бот. Тестовый проект и ограниченные права; не обязателен для SQLite</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/supabase-community/supabase-mcp">GitHub — инструкция автора</a>
@@ -797,37 +909,49 @@
       <h2>5. Тестирование перед выпуском</h2>
       <div class="nodes">
         <details class="G" id="tool-6-1">
-          <summary title="Для постоянных тестов добавить Playwright Test в проект">Playwright MCP<small>MCP · Глобально<br>Управление браузером и проверка сценариев</small></summary>
+          <summary title="Для постоянных тестов добавить Playwright Test в проект">Playwright MCP<small>MCP · Глобально<br>Управление браузером и проверка сценариев</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 40 395 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 99 478 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Для постоянных тестов добавить Playwright Test в проект</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/microsoft/playwright-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="G" id="tool-6-2">
-          <summary title="Дополняет Playwright при диагностике">Chrome DevTools MCP<small>MCP · Глобально<br>Консоль, сеть, производительность</small></summary>
+          <summary title="Дополняет Playwright при диагностике">Chrome DevTools MCP<small>MCP · Глобально<br>Консоль, сеть, производительность</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 60 082 звёзд</span><span class="repo-downloads">Без файлов релизов</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Дополняет Playwright при диагностике</p>
           <p><b>Подключение:</b> Настрой MCP по README в ~/.codex/config.toml</p>
           <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">GitHub — инструкция автора</a>
         </details>
         <details class="E" id="tool-6-3">
-          <summary title="Альтернатива Playwright MCP для интерактивных действий">Agent Browser<small>CLI · Внешний инструмент<br>Браузер через терминал</small></summary>
+          <summary title="Альтернатива Playwright MCP для интерактивных действий">Agent Browser<small>CLI · Внешний инструмент<br>Браузер через терминал</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 54 974 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 966 864 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт,Приложение. Альтернатива Playwright MCP для интерактивных действий</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/vercel-labs/agent-browser">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-6-4">
-          <summary title="Запускать перед релизом; не заменяет тесты">Semgrep<small>CLI / CI · В проекте<br>Статический анализ безопасности</small></summary>
+          <summary title="Запускать перед релизом; не заменяет тесты">Semgrep<small>CLI / CI · В проекте<br>Статический анализ безопасности</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 18 125 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 60 920 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Запускать перед релизом; не заменяет тесты</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/semgrep/semgrep">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-6-5">
-          <summary title="Когда есть GitHub CI и линтеры">Reviewdog<small>CLI / CI · В проекте<br>Комментарии линтеров в PR</small></summary>
+          <summary title="Когда есть GitHub CI и линтеры">Reviewdog<small>CLI / CI · В проекте<br>Комментарии линтеров в PR</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 9 782 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 148 002 517 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Все. Когда есть GitHub CI и линтеры</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/reviewdog/reviewdog">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-6-6">
-          <summary title="Только если продукт использует LLM; возможны расходы API">Promptfoo<small>CLI / тесты · В проекте<br>Тестирование AI-функций</small></summary>
+          <summary title="Только если продукт использует LLM; возможны расходы API">Promptfoo<small>CLI / тесты · В проекте<br>Тестирование AI-функций</small>
+            <span class="repo-metrics"><span class="repo-stars"><span aria-hidden="true">★</span> 27 901 звёзд</span><span class="repo-downloads"><span aria-hidden="true">↓</span> 2 686 скачиваний</span></span>
+          </summary>
           <p><b>Когда:</b> Сайт, приложение, Telegram-бот. Только если продукт использует LLM; возможны расходы API</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/promptfoo/promptfoo">GitHub — инструкция автора</a>

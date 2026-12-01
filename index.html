@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Навигатор по инструментам Codex для сайтов, игр, приложений, ботов и автоматизаций.">
+  <meta name="description" content="Навигатор по инструментам Codex для сайтов, игр, приложений и Telegram-ботов с автоматизацией.">
   <meta name="theme-color" content="#101419">
   <title>Карта инструментов Codex</title>
   <style>
@@ -360,7 +360,7 @@
           <a class="neuron leaf" data-group="4" href="#tool-4-4" style="--x:39.8%;--y:83.33333333333333%;--ink:#ffc487" aria-label="Blender MCP" title="Blender MCP"><span></span></a>
           <a class="neuron leaf" data-group="4" href="#tool-4-5" style="--x:33.6%;--y:81.33333333333333%;--ink:#ffc487" aria-label="OpenGame" title="OpenGame"><span></span></a>
           <a class="neuron leaf" data-group="4" href="#tool-4-6" style="--x:34.4%;--y:74.83333333333333%;--ink:#ffc487" aria-label="Aseprite MCP" title="Aseprite MCP"><span></span></a>
-          <button type="button" class="neuron hub" data-select="5" data-group="5" style="--x:29.3%;--y:57.333333333333336%;--ink:#f3abdc" aria-label="Приложения и боты" aria-pressed="false" title="Приложения и боты"><span></span></button>
+          <button type="button" class="neuron hub" data-select="5" data-group="5" style="--x:29.3%;--y:57.333333333333336%;--ink:#f3abdc" aria-label="Приложения · Telegram-боты и автоматизация" aria-pressed="false" title="Приложения · Telegram-боты и автоматизация"><span></span></button>
           <a class="neuron leaf" data-group="5" href="#tool-5-1" style="--x:25.2%;--y:74.33333333333333%;--ink:#f3abdc" aria-label="n8n Skills" title="n8n Skills"><span></span></a>
           <a class="neuron leaf" data-group="5" href="#tool-5-2" style="--x:22.7%;--y:67%;--ink:#f3abdc" aria-label="n8n MCP" title="n8n MCP"><span></span></a>
           <a class="neuron leaf" data-group="5" href="#tool-5-3" style="--x:18.3%;--y:67.83333333333333%;--ink:#f3abdc" aria-label="Expo Skills" title="Expo Skills"><span></span></a>
@@ -382,7 +382,7 @@
           <button type="button" data-select="2" data-group="2" style="--ink:#c9a7ff" aria-pressed="false">Несколько агентов</button>
           <button type="button" data-select="3" data-group="3" style="--ink:#6ee7dc" aria-pressed="false">Сайты и UI</button>
           <button type="button" data-select="4" data-group="4" style="--ink:#ffc487" aria-pressed="false">Игры и графика</button>
-          <button type="button" data-select="5" data-group="5" style="--ink:#f3abdc" aria-pressed="false">Приложения и боты</button>
+          <button type="button" data-select="5" data-group="5" style="--ink:#f3abdc" aria-pressed="false">Приложения · Telegram-боты и автоматизация</button>
           <button type="button" data-select="6" data-group="6" style="--ink:#c5e890" aria-pressed="false">Тесты и выпуск</button>
         </div>
         <div class="network-panel" data-panel="0" style="--ink:#98f4b4" hidden>
@@ -448,7 +448,7 @@
           </ul>
         </div>
         <div class="network-panel" data-panel="5" style="--ink:#f3abdc" hidden>
-          <h3>Приложения и боты</h3>
+          <h3>Приложения · Telegram-боты и автоматизация</h3>
           <ul>
             <li><a href="#tool-5-1">n8n Skills</a></li>
             <li><a href="#tool-5-2">n8n MCP</a></li>
@@ -478,9 +478,8 @@
       <nav class="branches" aria-labelledby="routes-title">
         <a class="branch" href="#s3"><strong>Сайт</strong><small>UI UX Pro Max · Vercel · Playwright</small></a>
         <a class="branch" href="#s4"><strong>Игра</strong><small>Godot / Unity / Unreal · Blender</small></a>
-        <a class="branch" href="#s5"><strong>Приложение</strong><small>Expo · Supabase при необходимости</small></a>
-        <a class="branch" href="#s5"><strong>Бот</strong><small>Context7 · SDK · тесты</small></a>
-        <a class="branch" href="#s5"><strong>Автоматизация</strong><small>n8n Skills · n8n MCP</small></a>
+        <a class="branch" href="#mobile-apps"><strong>Приложение</strong><small>Expo · Supabase при необходимости</small></a>
+        <a class="branch" href="#telegram-bots"><strong>Telegram-боты и автоматизация</strong><small>BotFather · Telegram Bot API · n8n</small></a>
         <a class="branch" href="#s2"><strong>Большой проект</strong><small>Оркестрация по необходимости</small></a>
       </nav>
     </section>
@@ -740,20 +739,31 @@
       </div>
     </section>
     <section class="stage" id="s5">
-      <h2>4В. Приложения, боты и автоматизация</h2>
+      <h2>4В. Приложения и Telegram-боты</h2>
+      <h3 id="telegram-bots">Telegram-боты и автоматизация</h3>
+      <p>Создай бота через <a href="https://t.me/BotFather">@BotFather</a>. Для своего кода используй <a href="https://core.telegram.org/bots/api">Telegram Bot API</a>. В n8n узел <a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.telegramtrigger/">Telegram Trigger</a> запускает сценарий по входящему событию, а <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/">узел Telegram</a> отправляет сообщения.</p>
       <div class="nodes">
         <details class="P" id="tool-5-1">
-          <summary title="Использовать вместе с n8n MCP">n8n Skills<small>Skill · В проекте<br>Проектирование workflows</small></summary>
-          <p><b>Когда:</b> Бот,Автоматизация. Использовать вместе с n8n MCP</p>
+          <summary title="Использовать вместе с n8n MCP">n8n Skills<small>Skill · В проекте<br>Проектирование сценариев для Telegram в n8n</small></summary>
+          <p><b>Когда:</b> Telegram-бот и его автоматизация. Использовать вместе с n8n MCP</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/czlonkowski/n8n-skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-2">
-          <summary title="Для управления нужен экземпляр n8n и разрешённый API">n8n MCP<small>MCP · В проекте<br>Документация узлов и управление workflows</small></summary>
-          <p><b>Когда:</b> Бот,Автоматизация. Для управления нужен экземпляр n8n и разрешённый API</p>
+          <summary title="Для управления нужен экземпляр n8n и разрешённый API">n8n MCP<small>MCP · В проекте<br>Документация узлов Telegram и управление сценариями n8n</small></summary>
+          <p><b>Когда:</b> Telegram-бот и его автоматизация. Для управления нужен экземпляр n8n и разрешённый API</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/czlonkowski/n8n-mcp">GitHub — инструкция автора</a>
         </details>
+        <details class="P" id="tool-5-7">
+          <summary title="Подключать конкретный навык и нужные разрешения">Composio Codex Skills<small>Каталог Skills · В проекте<br>Интеграции внешних сервисов</small></summary>
+          <p><b>Когда:</b> Telegram-бот и его автоматизация. Подключать конкретный навык и нужные разрешения</p>
+          <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
+          <a href="https://github.com/composio-community/awesome-codex-skills">GitHub — инструкция автора</a>
+        </details>
+      </div>
+      <h3 id="mobile-apps">Мобильные приложения</h3>
+      <div class="nodes">
         <details class="P" id="tool-5-3">
           <summary title="Только для мобильного Expo-проекта">Expo Skills<small>Skill · В проекте<br>React Native и Expo</small></summary>
           <p><b>Когда:</b> Приложение. Только для мобильного Expo-проекта</p>
@@ -766,23 +776,20 @@
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/cameroncooke/XcodeBuildMCP">GitHub — инструкция автора</a>
         </details>
+      </div>
+      <h3>Дополнительные инструменты для приложений и Telegram-ботов</h3>
+      <div class="nodes">
         <details class="P" id="tool-5-5">
           <summary title="Только при работе с соответствующими технологиями">Microsoft Skills<small>Skill · В проекте<br>SDK Microsoft</small></summary>
-          <p><b>Когда:</b> Приложение,Бот,Автоматизация. Только при работе с соответствующими технологиями</p>
+          <p><b>Когда:</b> Приложение или Telegram-бот. Только при работе с соответствующими технологиями</p>
           <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
           <a href="https://github.com/microsoft/skills">GitHub — инструкция автора</a>
         </details>
         <details class="P" id="tool-5-6">
           <summary title="Тестовый проект и ограниченные права; не обязателен для SQLite">Supabase MCP<small>MCP · В проекте<br>База, авторизация, backend</small></summary>
-          <p><b>Когда:</b> Сайт,Приложение,Бот. Тестовый проект и ограниченные права; не обязателен для SQLite</p>
+          <p><b>Когда:</b> Сайт, приложение или Telegram-бот. Тестовый проект и ограниченные права; не обязателен для SQLite</p>
           <p><b>Подключение:</b> Настрой MCP по README в .codex/config.toml проекта</p>
           <a href="https://github.com/supabase-community/supabase-mcp">GitHub — инструкция автора</a>
-        </details>
-        <details class="P" id="tool-5-7">
-          <summary title="Подключать конкретный навык и нужные разрешения">Composio Codex Skills<small>Каталог Skills · В проекте<br>Интеграции внешних сервисов</small></summary>
-          <p><b>Когда:</b> Бот,Автоматизация. Подключать конкретный навык и нужные разрешения</p>
-          <p><b>Подключение:</b> Выбери совместимый навык с SKILL.md и установи в .agents/skills/ проекта</p>
-          <a href="https://github.com/composio-community/awesome-codex-skills">GitHub — инструкция автора</a>
         </details>
       </div>
     </section>
@@ -821,7 +828,7 @@
         </details>
         <details class="P" id="tool-6-6">
           <summary title="Только если продукт использует LLM; возможны расходы API">Promptfoo<small>CLI / тесты · В проекте<br>Тестирование AI-функций</small></summary>
-          <p><b>Когда:</b> Сайт,Приложение,Бот,Автоматизация. Только если продукт использует LLM; возможны расходы API</p>
+          <p><b>Когда:</b> Сайт, приложение, Telegram-бот. Только если продукт использует LLM; возможны расходы API</p>
           <p><b>Подключение:</b> Следуй README; настройки сохраняй в проекте, если применимо.</p>
           <a href="https://github.com/promptfoo/promptfoo">GitHub — инструкция автора</a>
         </details>
